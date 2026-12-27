@@ -2,8 +2,8 @@
 // Also update APP_VERSION in index.html (shown on the settings screen).
 const VERSION = 'v27';
 const CACHE = 'owl-math-' + VERSION;
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon-robot.svg',
+  'icons/robot-192.png', 'icons/robot-512.png', 'icons/robot-apple-touch.png',
   'fonts/suez-one-hebrew-400-normal.woff2',
   'fonts/gveret-levin-hebrew-400-normal.woff2', 'fonts/gveret-levin-latin-400-normal.woff2',
   'fonts/assistant-hebrew-wght-normal.woff2', 'fonts/assistant-latin-wght-normal.woff2'];
