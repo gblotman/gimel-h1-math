@@ -1,6 +1,6 @@
 // Bump VERSION when deploying changes so clients refresh the cache.
 // Also update APP_VERSION in index.html (shown on the settings screen).
-const VERSION = 'v27';
+const VERSION = 'v28';
 const CACHE = 'owl-math-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon-robot.svg',
   'icons/robot-192.png', 'icons/robot-512.png', 'icons/robot-apple-touch.png',
@@ -9,10 +9,11 @@ const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon-robot.svg',
   'fonts/assistant-hebrew-wght-normal.woff2', 'fonts/assistant-latin-wght-normal.woff2'];
 
 const MUSIC = [1, 2, 3, 4, 5, 6, 7].map(n => 'music/song' + n + '.mp3');
+const VIDEO = ['video/robot-poster.jpg', 'video/robot-intro.mp4'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c =>
-    c.addAll(CORE).then(() => c.addAll(MUSIC).catch(() => {})) // music is best-effort
+    c.addAll(CORE).then(() => c.addAll(VIDEO.concat(MUSIC)).catch(() => {})) // video and music are best-effort
   ).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
