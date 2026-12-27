@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#ffcb2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ינשופי">
+<meta name="apple-mobile-web-app-title" content="רובוטי">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>פרופסור ינשופי – הכנה למבחן כיתה ג׳</title>
+<title>פרופסור רובוטי – הכנה למבחן כיתה ג׳</title>
 <style>
 @font-face{font-family:'Suez One';src:url(fonts/suez-one-hebrew-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 /* Hebrew only: Suez One has old-style digits (0 reads as o), so numbers always come from Assistant */
@@ -19,7 +19,7 @@
 @font-face{font-family:'Gveret Levin';src:url(fonts/gveret-levin-latin-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+2215}
 @font-face{font-family:'Assistant';src:url(fonts/assistant-hebrew-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Assistant';src:url(fonts/assistant-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212,U+2215}
-/* A school maths notebook: yellow cover, squared paper, navy ink, and the owl marks in red pen. */
+/* A school maths notebook: yellow cover, squared paper, navy ink, and the bot marks in red pen. */
 :root{
   --ink:#1b2856; --ink2:#525d85; --line:#dde8f4; --rule:#b9cce2;
   --cover:#ffcb2e; --note:#fff2a8; --pen:#d2302c; --blue:#2b62c9; --bluel:#e4edfb;
@@ -39,40 +39,47 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 .ico{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.3em}
 .star{width:1em;height:1em;vertical-align:-.12em;fill:var(--cover);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
 .star-off .star{fill:var(--paper);stroke:var(--rule)}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10000}
 .app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:14px 16px 24px;
   padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
-#splash{position:fixed;inset:0;z-index:9999;background:#120a24;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+#splash{position:fixed;inset:0;z-index:9999;background:#1f4d3d;transition:opacity .5s ease}
 #splash[hidden]{display:none}
 #splash.out{opacity:0;pointer-events:none}
-#splash video{width:100%;height:100%;object-fit:cover;background:#120a24}
-@media (min-aspect-ratio:1/1){#splash video{object-fit:contain}}
+.intro{position:absolute;inset:0;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.intro b{position:absolute;font:400 clamp(28px,8vw,52px)/1 var(--hand);direction:ltr;opacity:0;animation:chalk .4s forwards}
+@keyframes chalk{from{opacity:0;transform:scale(1.6) rotate(-8deg)}to{opacity:.85;transform:rotate(-4deg)}}
+.intro .hero-bot{width:min(56vw,280px);aspect-ratio:120/130;animation:land .7s 1.7s cubic-bezier(.3,0,.6,1) backwards}
+@keyframes land{0%{transform:translateY(-110vh)}70%{transform:translateY(0) scale(1.12,.86)}85%{transform:translateY(-14px) scale(.96,1.05)}100%{transform:none}}
+.intro h2{margin:12px 0 0;font:800 clamp(38px,11vw,76px)/1.1 var(--display);color:var(--cover);animation:title .45s 2.6s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes title{from{opacity:0;transform:scale(.3)}}
 .splash-skip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;border:none;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:16px;padding:10px 14px}
 .screen{display:none}
 .screen.active{display:block}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .disclaimer{margin:24px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
 
-/* owl */
-.owl{width:100%;height:100%;overflow:visible}
-.owl .owl-b{transform-box:fill-box;transform-origin:50% 100%}
-.owl .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+/* bot */
+.bot{width:100%;height:100%;overflow:visible}
+.bot .bot-b{transform-box:fill-box;transform-origin:50% 100%}
+.bot .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
 @keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
-.owl.happy .owl-b{animation:hop .45s ease 3}
+.bot.happy .bot-b{animation:hop .45s ease 3}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.04,.96)}}
-.owl.happy .wing{animation:flap .22s ease-in-out 6}
-.owl .wing{transform-box:fill-box;transform-origin:50% 10%}
+.bot.happy .arm{animation:flap .22s ease-in-out 6}
+.bot .arm{transform-box:fill-box;transform-origin:50% 10%}
+.bot.happy .lamp{animation:lamp .3s 5}
+@keyframes lamp{50%{fill:#ff5d4a}}
 @keyframes flap{50%{transform:rotate(-25deg)}}
-.owl.sad .owl-b{animation:tilt .9s ease}
+.bot.sad .bot-b{animation:tilt .9s ease}
 @keyframes tilt{30%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}
-.owl.think .pup{transform:translate(3px,-4px);transition:transform .3s}
+.bot.think .pup{transform:translate(3px,-4px);transition:transform .3s}
 .pup{transition:transform .3s}
 
 /* home: the notebook cover with its name label, then a table of contents */
 .cover{display:flex;align-items:flex-end;gap:12px;background:var(--cover);
   margin:calc(-1*max(14px,env(safe-area-inset-top))) 0 0;padding:max(24px,calc(env(safe-area-inset-top) + 12px)) 0 0;
   box-shadow:0 0 0 100vmax var(--cover);clip-path:inset(0 -100vmax)}
-.cover .owl-wrap{width:108px;height:118px;flex:0 0 auto;margin-bottom:-4px;cursor:pointer}
+.cover .bot-wrap{width:108px;height:118px;flex:0 0 auto;margin-bottom:-4px;cursor:pointer}
 .label{flex:1;min-width:0;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:12px 14px 8px;margin-bottom:22px}
 .label h1{margin:0;font:800 clamp(27px,7.4vw,40px)/1.1 var(--display)}
 .label p{margin:4px 0 8px;font-size:16px;color:var(--ink2);line-height:1.3}
@@ -132,7 +139,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 .progress i.ok::after,.progress i.half::after{content:"✓"}
 .progress i.bad::after{content:"✕"}
 .qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.owl-mini{width:58px;height:64px;flex:0 0 auto}
+.bot-mini{width:58px;height:64px;flex:0 0 auto}
 .bubble{color:var(--pen);font:400 25px/1.15 var(--hand);flex:1;min-height:40px;display:flex;align-items:center;animation:pop .25s}
 .bubble svg{margin:0 4px}
 .qnum{font-size:16px;color:var(--ink2);font-weight:600;margin:2px 0 4px;display:flex;flex-wrap:wrap;gap:2px 12px}
@@ -250,7 +257,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 /* end: the marked test comes back */
 .endcard{text-align:center;padding:12px 0}
 .marked{display:flex;justify-content:center;align-items:center;gap:26px}
-.endcard .owl-wrap{width:124px;height:134px}
+.endcard .bot-wrap{width:124px;height:134px}
 .grade{position:relative;color:var(--pen);font:400 58px/1 var(--hand);direction:ltr;padding:34px 30px;transform:rotate(-7deg)}
 .grade svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;overflow:visible}
 .grade path{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .8s ease-out}
@@ -277,8 +284,8 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 .resetcard .btn{width:100%}
 .btn.danger,.rov .btn.yes{color:var(--pen);border-color:var(--pen)}
 .rov{z-index:90;text-align:center}
-.rov .rowl{width:96px;margin:0 auto 6px}
-.rov .rowl svg{width:100%;display:block}
+.rov .rbot{width:96px;margin:0 auto 6px}
+.rov .rbot svg{width:100%;display:block}
 .rov .brow{stroke:#2d2250;stroke-width:4.5;stroke-linecap:round;fill:none}
 .rov .pup{transform:translateY(3px)}
 .rov .tear{fill:#4fc3f7;stroke:#0277bd;stroke-width:1.5;animation:teardrop 1.6s ease-in infinite}
@@ -311,13 +318,13 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 
 /* store & wardrobe */
 .stop{display:flex;justify-content:center;padding:24px 0 0}
-.stop .owl-wrap{width:120px;height:130px;cursor:pointer}
+.stop .bot-wrap{width:120px;height:130px;cursor:pointer}
 .stop.sticky{position:sticky;top:0;z-index:3;background:var(--bluel);box-shadow:0 0 0 100vmax var(--bluel);clip-path:inset(0 -100vmax)}
-.stop.sticky .owl-wrap{margin-bottom:-3px}
+.stop.sticky .bot-wrap{margin-bottom:-3px}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px;margin-top:12px}
 .scard{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
 .shead{font:800 19px/1.3 var(--display);align-self:stretch;text-align:right;border-bottom:2px solid var(--ink)}
-.sowl{width:96px;height:104px;margin-top:26px}
+.sbot{width:96px;height:104px;margin-top:26px}
 .sname{font-weight:700;font-size:18px;line-height:1.2;margin-top:4px}
 .sprog{display:flex;gap:3px;direction:rtl;margin-bottom:4px}
 .sprog i{width:12px;height:12px;border:1.5px solid var(--rule);background:var(--paper)}
@@ -338,25 +345,22 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 @media (min-width:700px){
   .app{padding-top:22px}
   .cover{margin-top:-22px;padding-top:34px;gap:24px}
-  .cover .owl-wrap{width:150px;height:163px}
+  .cover .bot-wrap{width:150px;height:163px}
   .label dl{gap:0 24px}.label dl div{flex:1 1 0}
   .topics{grid-template-columns:1fr 1fr;column-gap:28px}
-  .owl-mini{width:70px;height:76px}
+  .bot-mini{width:70px;height:76px}
 }
 @media (max-width:380px){
   .key{height:52px}
   .choice{font-size:19px}
-  .cover .owl-wrap{width:88px;height:96px}
+  .cover .bot-wrap{width:88px;height:96px}
   .tcard .tx{padding:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="splash" hidden>
-  <video id="splashVid" poster="video/poster.jpg" playsinline preload="none"></video>
-  <button id="splashSkip" class="splash-skip">סגור ✕</button>
-</div>
+<div id="splash" hidden><div id="splashStage" class="intro"></div><button id="splashSkip" class="splash-skip">סגור ✕</button></div>
 <canvas id="confetti"></canvas>
 <main class="app">
   <section id="home" class="screen active"></section>
@@ -369,7 +373,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
     </div>
     <div class="progress" id="progress"></div>
     <div class="qcard">
-      <div class="qhead"><div class="owl-mini" id="owlMini"></div><div class="bubble" id="bubble"></div></div>
+      <div class="qhead"><div class="bot-mini" id="botMini"></div><div class="bubble" id="bubble"></div></div>
       <div class="qnum" id="qnum"></div>
       <div class="prompt" id="prompt"></div>
       <div class="visual" id="visual"></div>
@@ -403,28 +407,28 @@ const ico=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>
 const IC={
   shop:ico('<path d="M4 9.5V20h16V9.5M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-6h4v6"/>'),
   hanger:ico('<path d="M9.5 6.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8L2.8 17c-.9.7-.5 2 .7 2h17c1.2 0 1.6-1.3.7-2L12 10.5"/>'),
-  album:ico('<path d="M5 3h14v18H5zM8.5 3v18"/><path d="M14 8.2l1 2 2.200.3-1.600 1.500.4 2.200-2-1-2 1 .4-2.200-1.600-1.500 2.200-.3z" stroke-width="1.4"/>'),
-  gear:ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>'),
-  bulb:ico('<path d="M9 17.500c0-2.500-3-3.700-3-7.500a6 6 0 0 1 12 0c0 3.800-3 5-3 7.500zM10 21h4"/>'),
-  del:ico('<path d="M8 5h13v14H8l-6-7zM11.500 9.500l5 5M16.500 9.500l-5 5"/>'),
+  album:ico('<path d="M5 3h14v18H5zM8.5 3v18"/><path d="M14 8.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" stroke-width="1.4"/>'),
+  gear:ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>'),
+  bulb:ico('<path d="M9 17.5c0-2.5-3-3.7-3-7.5a6 6 0 0 1 12 0c0 3.8-3 5-3 7.5zM10 21h4"/>'),
+  del:ico('<path d="M8 5h13v14H8l-6-7zM11.5 9.5l5 5M16.5 9.5l-5 5"/>'),
   ok:ico('<path d="M4 13l5 5L20 6" stroke-width="3"/>'),
-  lock:ico('<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'),
-  none:ico('<circle cx="12" cy="12" r="8.500"/><path d="M6 18L18 6"/>'),
-  sound:ico('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
-  mute:ico('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'),
-  music:ico('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')};
-const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z"/></svg>';
+  lock:ico('<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'),
+  none:ico('<circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/>'),
+  sound:ico('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),
+  mute:ico('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>'),
+  music:ico('<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>')};
+const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg>';
 /* topic drawings, 48x48, navy ink with one coloured pencil each */
-const tic=d=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1b2856" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const tic=d=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1b2856" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const TIC={
-  pv:tic('<path d="M4 12h22v22H4z" fill="#a9c5f5"/><path d="M11.300 12v22M18.600 12v22M4 19.300h22M4 26.600h22" stroke-width="1.500"/><path d="M31 12h5v22h-5z" fill="#ffd166"/><path d="M31 19.300h5M31 26.600h5" stroke-width="1.500"/><path d="M40.500 29h5v5h-5z" fill="#7bd3a0"/>'),
+  pv:tic('<path d="M4 12h22v22H4z" fill="#a9c5f5"/><path d="M11.3 12v22M18.6 12v22M4 19.3h22M4 26.6h22" stroke-width="1.5"/><path d="M31 12h5v22h-5z" fill="#ffd166"/><path d="M31 19.3h5M31 26.6h5" stroke-width="1.5"/><path d="M40.5 29h5v5h-5z" fill="#7bd3a0"/>'),
   seq:tic('<path d="M3 34h42M8 30v8M19 30v8M30 30v8M41 30v8"/><path d="M41 25c-1-12-10-12-11 0M30 25c-1-12-10-12-11 0M19 25c-1-12-10-12-11 0" stroke="#d2302c"/>'),
   add:tic('<path d="M34 7v14M27 14h14M7 14h12" stroke="#1f7f55" stroke-width="4"/><path d="M6 30h36M6 38h36" /><path d="M6 30h36v8H6z" fill="#d9f0e2" stroke="none"/><path d="M6 30h36M6 38h36"/>'),
-  mul:tic([0,1,2].map(y=>[0,1,2,3].map(x=>`<circle cx="${7.500+x*11}" cy="${13+y*11}" r="4" fill="${y===1?'#ffcb2e':'#fff'}"/>`).join('')).join('')),
-  divis:tic('<path d="M4 12h20v24H4z" fill="#fff"/><path d="M24 12h20v24H24z" fill="#f2a29d"/><path d="M11 20.500l4-2.500v12M38.500 18h-6.500l-.6 5.500c4-1.800 7.600 0 7.600 3.200 0 3.600-4.600 4.600-7.800 2.300"/>'),
+  mul:tic([0,1,2].map(y=>[0,1,2,3].map(x=>`<circle cx="${7.5+x*11}" cy="${13+y*11}" r="4" fill="${y===1?'#ffcb2e':'#fff'}"/>`).join('')).join('')),
+  divis:tic('<path d="M4 12h20v24H4z" fill="#fff"/><path d="M24 12h20v24H24z" fill="#f2a29d"/><path d="M11 20.5l4-2.5v12M38.5 18h-6.5l-.6 5.5c4-1.8 7.6 0 7.6 3.2 0 3.6-4.6 4.6-7.8 2.3"/>'),
   word:tic('<path d="M8 5h32v38H8z" fill="#fff"/><path d="M34 13H20M34 21H14M34 29H24"/><path d="M13 27h8v9h-8z" fill="#ffcb2e"/>'),
-  ang:tic('<path d="M22 38A14 14 0 0 0 17.500 27.700L8 38z" fill="#a9c5f5"/><path d="M34 9L8 38h34"/>'),
-  mix:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h28v38H10z"/><path d="M32 14H22M32 24H22M32 34H22"/><path d="M14.500 14l1.500 1.500 2.500-3M14.500 24l1.500 1.500 2.500-3" stroke="#ffcb2e"/></svg>'};
+  ang:tic('<path d="M22 38A14 14 0 0 0 17.5 27.7L8 38z" fill="#a9c5f5"/><path d="M34 9L8 38h34"/>'),
+  mix:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h28v38H10z"/><path d="M32 14H22M32 24H22M32 34H22"/><path d="M14.5 14l1.5 1.5 2.5-3M14.5 24l1.5 1.5 2.5-3" stroke="#ffcb2e"/></svg>'};
 const STORE_KEY='mathQuest3_v1';
 function loadData(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){return{}}}
 let DATA=Object.assign({best:{},coins:0,stickers:[],tables:[1,2,3,4,5,6,7,8,9,10],sound:true,music:false,recent:{},owned:[],outfit:{}},loadData());
@@ -1249,32 +1253,35 @@ function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.45
   cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
   parts=parts.filter(p=>p.y<cv.height+40&&p.life<260);raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null);}
 
-/* ================== owl outfits (store items) ================== */
+/* ================== bot outfits (store items) ================== */
 const starPts=(cx,cy,R,r)=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1))}return p.join(' ')};
-const bodyHW=y=>{const d=(y-72)/48;return d>=1?0:44*Math.sqrt(1-d*d)};
-const shirt=(c,extra='')=>`<path d="M17 82 L46 80 Q60 94 74 80 L103 82 A44 48 0 1 1 17 82 Z" fill="${c}"/>${extra}`;
-const stripes=(ys,c,w)=>ys.map(y=>{const h=bodyHW(y)-1;return `<line x1="${(60-h).toFixed(1)}" y1="${y}" x2="${(60+h).toFixed(1)}" y2="${y}" stroke="${c}" stroke-width="${w}"/>`}).join('');
-const shoe=(x,c,sole,extra='')=>`<path d="M${x-11} 125 Q${x-12} 113 ${x} 113 Q${x+12} 113 ${x+12} 125 Z" fill="${c}"/><rect x="${x-12.5}" y="123" width="25" height="4.5" rx="2.2" fill="${sole}"/>${extra}`;
+const INK='#1b2856',OL=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+const TORSO='M31 88 Q31 82 37 82 L50 82 Q60 91 70 82 L83 82 Q89 82 89 88 L89 107 Q89 113 83 113 L37 113 Q31 113 31 107 Z';
+const shirt=(c,extra='')=>`<path d="M33 83 L23 90 L27 99 L34 95 Z M87 83 L97 90 L93 99 L86 95 Z" fill="${c}" ${OL}/><path d="${TORSO}" fill="${c}"/>${extra}<path d="${TORSO}" fill="none" ${OL}/>`;
+const stripes=(ys,c,w)=>ys.map(y=>`<line x1="32" y1="${y}" x2="88" y2="${y}" stroke="${c}" stroke-width="${w}"/>`).join('');
+const shoe=(x,c,sole,extra='')=>`<path d="M${x-11} 125 Q${x-12} 113 ${x} 113 Q${x+12} 113 ${x+12} 125 Z" fill="${c}" ${OL}/><rect x="${x-12.5}" y="123" width="25" height="4.5" rx="2.2" fill="${sole}" stroke="${INK}" stroke-width="2"/>${extra}`;
 const pair=f=>f(46)+f(74);
 const lenses=(f)=>f(43)+f(77);
-const arms=c=>`<path d="M26 50 L17 46 M94 50 L103 46" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+const arms=c=>`<path d="M26 50 L18 47 M94 50 L102 47" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
 const heart=(x,y)=>`M${x} ${y+14} C${x-22} ${y}, ${x-13} ${y-19}, ${x} ${y-7} C${x+13} ${y-19}, ${x+22} ${y}, ${x} ${y+14} Z`;
 const CATS=[
   {id:'hat',name:'כובעים',vb:'10 -28 100 66'},
   {id:'glasses',name:'משקפיים',vb:'14 32 92 44'},
-  {id:'shirt',name:'חולצות',vb:'12 70 96 54'},
-  {id:'shoes',name:'נעליים',vb:'28 100 64 36'},
+  {id:'shirt',name:'חולצות',vb:'18 76 84 42'},
+  {id:'shoes',name:'נעליים',vb:'28 104 64 34'},
   {id:'acc',name:'אביזרים',vb:'20 20 100 90'},
   {id:'color',name:'צבעים',vb:'0 -10 120 140'}];
-const DEF_PAL={ear:'#6a3de8',wing:'#5a2fd6',body:'#7c4dff',belly:'#ddd2ff',feather:'#b39dff'};
+const DEF_PAL={ear:'#7584a3',wing:'#93a1bb',body:'#bcc8dc',belly:'#f1f5fb',feather:'#93a1bb'};
 const PRICES=[30,60,100,150,250];
+/* Saved games store these ids (cat + position: hat1, hat2...) in DATA.owned and DATA.outfit,
+   and they were bought for the owl that came before the robot. Never reorder or remove an item. */
 const ITEMS=[
   /* hats */
-  {cat:'hat',name:'כובע מצחייה',svg:`<path d="M32 32 Q32 4 60 4 Q88 4 88 32 Z" fill="#ff5d73"/><rect x="32" y="27" width="56" height="5" fill="#d93a52"/><path d="M80 29 Q104 25 112 33 Q100 36 80 34 Z" fill="#d93a52"/><circle cx="60" cy="5" r="3" fill="#d93a52"/>`},
-  {cat:'hat',name:'כובע מסיבה',svg:`<path d="M44 30 L62 -14 L78 30 Z" fill="#22c55e"/><circle cx="56" cy="18" r="3" fill="#ffc928"/><circle cx="68" cy="20" r="3" fill="#ff4fa3"/><circle cx="62" cy="4" r="3" fill="#ffc928"/><circle cx="51" cy="27" r="2.5" fill="#fff"/><circle cx="71" cy="27" r="2.5" fill="#fff"/><path d="M42 30 L80 30" stroke="#ff4fa3" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="-14" r="5" fill="#ff4fa3"/>`},
-  {cat:'hat',name:'כובע בוקרים',svg:`<path d="M38 22 Q38 -2 50 0 Q60 6 70 0 Q82 -2 82 22 Z" fill="#a0612b"/><rect x="38" y="15" width="44" height="5" fill="#5b3a1a"/><path d="M12 20 Q60 38 108 20 Q108 30 60 34 Q12 30 12 20 Z" fill="#8a4f1f"/>`},
-  {cat:'hat',name:'כובע קוסם',svg:`<path d="M38 27 Q50 12 54 -10 Q58 -26 72 -22 Q64 -14 66 0 Q70 16 82 27 Z" fill="#6d28d9"/><ellipse cx="60" cy="28" rx="36" ry="7" fill="#4c1d95"/><polygon points="${starPts(60,12,6,2.5)}" fill="#ffc928"/><polygon points="${starPts(62,-6,4,1.7)}" fill="#ffc928"/><circle cx="70" cy="18" r="1.8" fill="#fff"/><circle cx="52" cy="22" r="1.5" fill="#fff"/>`},
-  {cat:'hat',name:'כתר מלכותי',svg:`<path d="M34 30 L32 4 L46 16 L60 -4 L74 16 L88 4 L86 30 Z" fill="#ffc928" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="4" r="3.5" fill="#ffc928" stroke="#e0a800" stroke-width="1.5"/><circle cx="60" cy="-4" r="3.5" fill="#ffc928" stroke="#e0a800" stroke-width="1.5"/><circle cx="88" cy="4" r="3.5" fill="#ffc928" stroke="#e0a800" stroke-width="1.5"/><circle cx="60" cy="20" r="4.5" fill="#ff3d5a"/><circle cx="45" cy="23" r="3" fill="#3b82f6"/><circle cx="75" cy="23" r="3" fill="#22c55e"/>`},
+  {cat:'hat',name:'כובע מצחייה',svg:`<path d="M32 32 Q32 4 60 4 Q88 4 88 32 Z" fill="#ff5d73" ${OL}/><rect x="32" y="27" width="56" height="5" fill="#d93a52"/><path d="M78 28 Q104 24 113 33 Q100 36 78 34 Z" fill="#d93a52" ${OL}/><circle cx="60" cy="5" r="3" fill="#d93a52"/>`},
+  {cat:'hat',name:'כובע מסיבה',svg:`<path d="M44 30 L62 -14 L78 30 Z" fill="#22c55e" ${OL}/><circle cx="56" cy="18" r="3" fill="#ffc928"/><circle cx="68" cy="20" r="3" fill="#ff4fa3"/><circle cx="62" cy="4" r="3" fill="#ffc928"/><circle cx="51" cy="27" r="2.5" fill="#fff"/><circle cx="71" cy="27" r="2.5" fill="#fff"/><path d="M42 30 L80 30" stroke="#ff4fa3" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="-14" r="5" fill="#ff4fa3" ${OL}/>`},
+  {cat:'hat',name:'כובע בוקרים',svg:`<path d="M38 22 Q38 -2 50 0 Q60 6 70 0 Q82 -2 82 22 Z" fill="#a0612b" ${OL}/><rect x="38" y="15" width="44" height="5" fill="#5b3a1a"/><path d="M12 20 Q60 38 108 20 Q108 30 60 34 Q12 30 12 20 Z" fill="#8a4f1f" ${OL}/>`},
+  {cat:'hat',name:'כובע קוסם',svg:`<path d="M38 27 Q50 12 54 -10 Q58 -26 72 -22 Q64 -14 66 0 Q70 16 82 27 Z" fill="#6d28d9" ${OL}/><ellipse cx="60" cy="28" rx="36" ry="7" fill="#4c1d95" ${OL}/><polygon points="${starPts(60,12,6,2.5)}" fill="#ffc928"/><polygon points="${starPts(62,-6,4,1.7)}" fill="#ffc928"/><circle cx="70" cy="18" r="1.8" fill="#fff"/><circle cx="52" cy="22" r="1.5" fill="#fff"/>`},
+  {cat:'hat',name:'כתר מלכותי',svg:`<path d="M34 30 L32 4 L46 16 L60 -4 L74 16 L88 4 L86 30 Z" fill="#ffc928" ${OL}/><circle cx="32" cy="4" r="3.5" fill="#ffc928" stroke="#e0a800" stroke-width="1.5"/><circle cx="60" cy="-4" r="3.5" fill="#ffc928" stroke="#e0a800" stroke-width="1.5"/><circle cx="88" cy="4" r="3.5" fill="#ffc928" stroke="#e0a800" stroke-width="1.5"/><circle cx="60" cy="20" r="4.5" fill="#ff3d5a"/><circle cx="45" cy="23" r="3" fill="#3b82f6"/><circle cx="75" cy="23" r="3" fill="#22c55e"/>`},
   /* glasses */
   {cat:'glasses',name:'משקפיים עגולים',svg:lenses(x=>`<circle cx="${x}" cy="54" r="17" fill="rgba(160,210,255,.18)" stroke="#2d2250" stroke-width="3"/>`)+`<path d="M58 50 Q60 47 62 50" stroke="#2d2250" stroke-width="3" fill="none"/>`+arms('#2d2250')},
   {cat:'glasses',name:'משקפי שמש',svg:lenses(x=>`<rect x="${x-17}" y="42" width="34" height="25" rx="11" fill="#14102a" opacity=".9"/><path d="M${x-10} 48 L${x-4} 48" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`)+`<path d="M58 49 Q60 46 62 49" stroke="#14102a" stroke-width="3" fill="none"/>`+arms('#14102a')},
@@ -1282,24 +1289,24 @@ const ITEMS=[
   {cat:'glasses',name:'משקפי כוכבים',svg:lenses(x=>`<polygon points="${starPts(x,55,21,10)}" fill="rgba(255,201,40,.5)" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round"/>`)+arms('#e0a800')},
   {cat:'glasses',name:'משקפי זהב',svg:lenses(x=>`<circle cx="${x}" cy="54" r="17" fill="rgba(255,201,40,.2)" stroke="#e0a800" stroke-width="4"/>`+[-150,-90,-30].map((a,i)=>`<circle cx="${(x+17*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(54+17*Math.sin(a*Math.PI/180)).toFixed(1)}" r="2.6" fill="${['#ff3d5a','#3b82f6','#22c55e'][i]}"/>`).join(''))+`<path d="M58 50 Q60 46 62 50" stroke="#e0a800" stroke-width="3.5" fill="none"/>`+arms('#e0a800')},
   /* shirts */
-  {cat:'shirt',name:'חולצה אדומה',svg:shirt('#ff5d73',`<rect x="66" y="94" width="12" height="10" rx="2" fill="#d93a52"/>`)},
-  {cat:'shirt',name:'חולצת מלחים',svg:shirt('#ffffff',stripes([95,103,111],'#1e66d0',4))+`<path d="M46 80 Q60 94 74 80" stroke="#ff3d5a" stroke-width="3" fill="none"/>`},
-  {cat:'shirt',name:'חולצת כדורגל',svg:shirt('#22c55e',stripes([84],'#fff',3)+`<text x="60" y="111" font-size="17" font-weight="900" text-anchor="middle" fill="#fff" font-family="Rubik,sans-serif" direction="ltr">10</text>`)},
-  {cat:'shirt',name:'חליפת גיבור-על',svg:shirt('#1e40af',`<circle cx="60" cy="103" r="12" fill="#ff3d5a"/><polygon points="${starPts(60,103.5,10,4.2)}" fill="#ffc928"/>`)},
-  {cat:'shirt',name:'חליפה חגיגית',svg:shirt('#2d2250',`<path d="M48 83 L60 92 L72 83 L66 118 L54 118 Z" fill="#fff"/><circle cx="60" cy="100" r="2" fill="#2d2250"/><circle cx="60" cy="108" r="2" fill="#2d2250"/><path d="M60 89 L52 85 L52 93 Z M60 89 L68 85 L68 93 Z" fill="#ff3d5a"/>`)},
+  {cat:'shirt',name:'חולצה אדומה',svg:shirt('#ff5d73',`<rect x="67" y="93" width="13" height="10" rx="2" fill="#d93a52"/>`)},
+  {cat:'shirt',name:'חולצת מלחים',svg:shirt('#ffffff',stripes([94,101,108],'#1e66d0',3.5))+`<path d="M50 82 Q60 91 70 82" stroke="#ff3d5a" stroke-width="4" fill="none"/>`},
+  {cat:'shirt',name:'חולצת כדורגל',svg:shirt('#22c55e',`<path d="M40 82V113M80 82V113" stroke="#fff" stroke-width="4"/>`+`<text x="60" y="108" font-size="18" font-weight="800" text-anchor="middle" fill="#fff" font-family="Assistant,sans-serif" direction="ltr">10</text>`)},
+  {cat:'shirt',name:'חליפת גיבור-על',svg:shirt('#1e40af',`<circle cx="60" cy="101" r="10" fill="#ff3d5a"/><polygon points="${starPts(60,101.5,8.5,3.6)}" fill="#ffc928"/>`)},
+  {cat:'shirt',name:'חליפה חגיגית',svg:shirt('#2d2250',`<path d="M49 82 Q60 91 71 82 L67 113 L53 113 Z" fill="#fff"/><circle cx="60" cy="101" r="2" fill="#2d2250"/><circle cx="60" cy="108" r="2" fill="#2d2250"/><path d="M60 91 L51 86 L51 96 Z M60 91 L69 86 L69 96 Z" fill="#ff3d5a"/>`)},
   /* shoes */
   {cat:'shoes',name:'נעלי ספורט',svg:pair(x=>shoe(x,'#3b82f6','#fff',`<path d="M${x-4} 117 L${x+4} 117 M${x-5} 120.5 L${x+5} 120.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`))},
-  {cat:'shoes',name:'מגפי גשם',svg:pair(x=>`<path d="M${x-9} 127 L${x-9} 111 Q${x-9} 108 ${x-6} 108 L${x+6} 108 Q${x+9} 108 ${x+9} 111 L${x+9} 119 Q${x+13} 120 ${x+13} 127 Z" fill="#ffc928" stroke="#e0a800" stroke-width="1.5" stroke-linejoin="round"/><rect x="${x-10}" y="106" width="20" height="4" rx="2" fill="#e0a800"/>`)},
-  {cat:'shoes',name:'נעלי בלט',svg:pair(x=>shoe(x,'#ffb3d1','#ff4fa3',`<path d="M${x-6} 114 L${x+5} 106 M${x+6} 114 L${x-5} 106" stroke="#ff4fa3" stroke-width="2" stroke-linecap="round"/>`))},
+  {cat:'shoes',name:'מגפי גשם',svg:pair(x=>`<path d="M${x-9} 128 L${x-9} 112 L${x+9} 112 L${x+9} 119 Q${x+13} 120 ${x+13} 128 Z" fill="#ffc928" ${OL}/><rect x="${x-10}" y="110" width="20" height="5" rx="2" fill="#e0a800" stroke="${INK}" stroke-width="2"/>`)},
+  {cat:'shoes',name:'נעלי בלט',svg:pair(x=>shoe(x,'#ffb3d1','#ff4fa3',`<path d="M${x-6} 119 L${x+5} 111 M${x+6} 119 L${x-5} 111" stroke="#ff4fa3" stroke-width="2" stroke-linecap="round"/>`))},
   {cat:'shoes',name:'גלגיליות',svg:pair(x=>shoe(x,'#a855f7','#5a2fd6',`<circle cx="${x-7}" cy="130.5" r="3.3" fill="#ffc928" stroke="#2d2250" stroke-width="1.2"/><circle cx="${x+7}" cy="130.5" r="3.3" fill="#ffc928" stroke="#2d2250" stroke-width="1.2"/>`))},
   {cat:'shoes',name:'נעלי זהב',svg:pair(x=>shoe(x,'#ffc928','#e0a800',`<polygon points="${starPts(x+1,119,4.5,1.8)}" fill="#fff"/>`))},
   /* accessories */
-  {cat:'acc',name:'עניבת פרפר',vb:'40 72 40 28',svg:`<path d="M60 86 L47 79 L47 93 Z M60 86 L73 79 L73 93 Z" fill="#ff4fa3" stroke="#c2366f" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="86" r="3.5" fill="#c2366f"/>`},
+  {cat:'acc',name:'עניבת פרפר',vb:'40 72 40 28',svg:`<path d="M60 86 L47 79 L47 93 Z M60 86 L73 79 L73 93 Z" fill="#ff4fa3" ${OL}/><circle cx="60" cy="86" r="3.5" fill="#c2366f"/>`},
   {cat:'acc',name:'פרח ורוד',vb:'74 18 28 28',svg:[0,72,144,216,288].map(a=>`<circle cx="${(88+6*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(32+6*Math.sin(a*Math.PI/180)).toFixed(1)}" r="5.5" fill="#ff8fc8"/>`).join('')+`<circle cx="88" cy="32" r="4" fill="#ffc928"/>`},
-  {cat:'acc',name:'צעיף חם',vb:'18 72 84 46',svg:`<path d="M68 90 L80 88 L86 112 L74 114 Z" fill="#00a3bd"/><path d="M71 100 L83 98 M73 107 L85 105" stroke="#fff" stroke-width="2.5"/><path d="M22 76 Q60 94 98 76 L99 85 Q60 103 21 85 Z" fill="#00b8d4"/><path d="M30 82 L30 88 M44 87 L44 93 M76 87 L76 93 M90 82 L90 88" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`},
-  {cat:'acc',name:'מדליית זהב',vb:'38 74 44 42',svg:`<path d="M44 78 L60 100 L76 78" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="104" r="9" fill="#ffc928" stroke="#e0a800" stroke-width="2"/><polygon points="${starPts(60,104.5,5,2.2)}" fill="#fff"/>`},
-  {cat:'acc',name:'שרביט קסמים',vb:'94 46 36 58',svg:`<path d="M102 98 L116 64" stroke="#2d2250" stroke-width="4" stroke-linecap="round"/><polygon points="${starPts(117,60,10,4)}" fill="#ffc928" stroke="#e0a800" stroke-width="1.5" stroke-linejoin="round"/><circle cx="104" cy="54" r="1.8" fill="#ffc928"/><circle cx="126" cy="72" r="1.5" fill="#ffc928"/>`},
-  /* owl colors */
+  {cat:'acc',name:'צעיף חם',vb:'28 72 64 42',svg:`<path d="M68 86 L81 84 L85 107 L73 109 Z" fill="#00a3bd" ${OL}/><path d="M71 97 L82 95 M72 103 L83 101" stroke="#fff" stroke-width="2.5"/><path d="M33 76 Q60 86 87 76 L88 86 Q60 97 32 86 Z" fill="#00b8d4" ${OL}/><path d="M42 82 L42 87 M54 84 L54 90 M66 84 L66 90 M78 82 L78 87" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`},
+  {cat:'acc',name:'מדליית זהב',vb:'38 74 44 42',svg:`<path d="M47 80 L60 97 L73 80" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="101" r="9" fill="#ffc928" ${OL}/><polygon points="${starPts(60,101.5,5,2.2)}" fill="#fff"/>`},
+  {cat:'acc',name:'שרביט קסמים',vb:'94 46 36 58',svg:`<path d="M102 104 L116 64" stroke="#2d2250" stroke-width="4" stroke-linecap="round"/><polygon points="${starPts(117,60,10,4)}" fill="#ffc928" ${OL}/><circle cx="104" cy="54" r="1.8" fill="#ffc928"/><circle cx="126" cy="72" r="1.5" fill="#ffc928"/>`},
+  /* robot colors */
   {cat:'color',name:'ורוד',svg:'',pal:{ear:'#e03d8f',wing:'#c92a7a',body:'#ff5fa8',belly:'#ffe0ef',feather:'#ff9fca'}},
   {cat:'color',name:'תכלת',svg:'',pal:{ear:'#1f8fd6',wing:'#1878b8',body:'#38b6ff',belly:'#dff3ff',feather:'#96d5ff'}},
   {cat:'color',name:'ירוק',svg:'',pal:{ear:'#1fa35a',wing:'#168a4a',body:'#2ecc71',belly:'#dcfce7',feather:'#8fe3b1'}},
@@ -1308,29 +1315,36 @@ const ITEMS=[
 ].map((it,i,a)=>{const k=a.slice(0,i).filter(x=>x.cat===it.cat).length;return Object.assign(it,{id:it.cat+(k+1),price:PRICES[k]})});
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const itemSVG=i=>i.cat==='color'?owlSVG({color:i.id}):`<svg viewBox="${i.vb||CAT[i.cat].vb}" aria-hidden="true">${i.svg}</svg>`;
+const itemSVG=i=>i.cat==='color'?botSVG({color:i.id}):`<svg viewBox="${i.vb||CAT[i.cat].vb}" aria-hidden="true">${i.svg}</svg>`;
 
 /* ================== mascot ================== */
-let owlN=0;
-const owlSVG=(o=DATA.outfit||{})=>{const w=c=>o[c]&&ITEM[o[c]]?ITEM[o[c]].svg:'';
+let botN=0;
+const botSVG=(o=DATA.outfit||{})=>{const w=c=>o[c]&&ITEM[o[c]]?ITEM[o[c]].svg:'';
 const p=o.color&&ITEM[o.color]?ITEM[o.color].pal:DEF_PAL;let defs='',body=p.body;
-if(body==='rainbow'){const gid='rb'+(++owlN);body=`url(#${gid})`;
+if(body==='rainbow'){const gid='rb'+(++botN);body=`url(#${gid})`;
   defs=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">${['#ff4f6d','#ff9f1c','#ffd23f','#3ddc84','#38b6ff','#9b5cff'].map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`}
-return `<svg viewBox="0 0 120 130" class="owl" aria-hidden="true">${defs}<g class="owl-b">
-<path d="M28 36 L32 8 L52 27 Z" fill="${p.ear}"/><path d="M92 36 L88 8 L68 27 Z" fill="${p.ear}"/>
-<ellipse class="wing" cx="19" cy="80" rx="11" ry="24" fill="${p.wing}"/><ellipse class="wing" cx="101" cy="80" rx="11" ry="24" fill="${p.wing}"/>
-<ellipse cx="60" cy="72" rx="44" ry="48" fill="${body}"/><ellipse cx="60" cy="90" rx="28" ry="27" fill="${p.belly}"/>
-<path d="M47 84 q5 5 10 0 M63 84 q5 5 10 0 M55 96 q5 5 10 0" stroke="${p.feather}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+const hand=x=>`<path d="M${x-4} 95 A6 6 0 1 0 ${x+4} 95" fill="none" stroke="${INK}" stroke-width="7.5" stroke-linecap="round"/><path d="M${x-4} 95 A6 6 0 1 0 ${x+4} 95" fill="none" stroke="${p.ear}" stroke-width="3" stroke-linecap="round"/>`;
+const arm=(x1,x2)=>`<g class="arm"><path d="M${x1} 89 L${x2} 97" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M${x1} 89 L${x2} 97" stroke="${p.wing}" stroke-width="6" stroke-linecap="round"/>${hand(x2)}</g>`;
+return `<svg viewBox="0 0 120 130" class="bot" aria-hidden="true">${defs}<g class="bot-b">
+<path d="M46 111 V121 M74 111 V121" stroke="${INK}" stroke-width="11"/><path d="M46 111 V121 M74 111 V121" stroke="${p.wing}" stroke-width="6"/>
+<path d="M35 127 Q35 117 46 117 Q57 117 57 127 Z M63 127 Q63 117 74 117 Q85 117 85 127 Z" fill="${p.ear}" ${OL}/>
+${arm(32,16)}${arm(88,104)}
+<rect x="52" y="76" width="16" height="9" fill="${p.wing}" ${OL}/>
+<rect x="31" y="82" width="58" height="31" rx="7" fill="${body}" ${OL}/>
+<rect x="40" y="89" width="40" height="17" rx="3" fill="${p.belly}" stroke="${INK}" stroke-width="2"/>
+<path d="M45 98 H51 L54 93 L58 102 L61 98 H64" stroke="#d2302c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71" cy="94" r="2.5" fill="#ffcb2e"/><circle cx="71" cy="101" r="2.5" fill="#2fa36b"/>
 ${w('shirt')}
-<g class="eyes"><circle cx="43" cy="54" r="16" fill="#fff"/><circle cx="77" cy="54" r="16" fill="#fff"/>
-<g class="pup"><circle cx="45" cy="56" r="8" fill="#2d2250"/><circle cx="75" cy="56" r="8" fill="#2d2250"/><circle cx="48" cy="53" r="2.7" fill="#fff"/><circle cx="78" cy="53" r="2.7" fill="#fff"/></g></g>
+<path d="M12 46 L7 33 M108 46 L113 33" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><circle class="lamp" cx="7" cy="31" r="4" fill="#ffcb2e" ${OL}/><circle class="lamp" cx="113" cy="31" r="4" fill="#ffcb2e" ${OL}/>
+<rect x="8" y="45" width="12" height="19" rx="4" fill="${p.ear}" ${OL}/><rect x="100" y="45" width="12" height="19" rx="4" fill="${p.ear}" ${OL}/>
+<rect x="16" y="25" width="88" height="54" rx="15" fill="${body}" ${OL}/>
+<rect x="23" y="34" width="74" height="42" rx="11" fill="${p.belly}" stroke="${INK}" stroke-width="2"/>
+<g class="eyes"><circle cx="43" cy="53" r="13" fill="#fff" ${OL}/><circle cx="77" cy="53" r="13" fill="#fff" ${OL}/>
+<g class="pup"><circle cx="45" cy="54" r="7" fill="${INK}"/><circle cx="75" cy="54" r="7" fill="${INK}"/><circle cx="47.5" cy="51.5" r="2.5" fill="#fff"/><circle cx="77.5" cy="51.5" r="2.5" fill="#fff"/></g></g>
+<path d="M51 66 H69 Q69 74 60 74 Q51 74 51 66 Z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M57 66 V73.5 M63 66 V73.5" stroke="${INK}" stroke-width="1.5"/>
 ${w('glasses')}
-<path d="M53 68 L67 68 L60 78 Z" fill="#ffb300"/>
-<circle cx="27" cy="72" r="6" fill="#ff8fab" opacity=".75"/><circle cx="93" cy="72" r="6" fill="#ff8fab" opacity=".75"/>
-<ellipse cx="46" cy="121" rx="9" ry="5" fill="#ffb300"/><ellipse cx="74" cy="121" rx="9" ry="5" fill="#ffb300"/>
 ${w('shoes')}${w('acc')}
-${w('hat')||'<path d="M34 16 L60 4 L86 16 L60 28 Z" fill="#2d2250"/><path d="M86 16 L86 30" stroke="#ffc928" stroke-width="3"/><circle cx="86" cy="32" r="3.5" fill="#ffc928"/>'}</g></svg>`};
-function owlMood(el,m){const o=el.querySelector('.owl');if(!o)return;o.classList.remove('happy','sad','think');void o.offsetWidth;if(m)o.classList.add(m)}
+${w('hat')||`<path d="M41 17 V28 Q60 35 79 28 V17 Z" fill="${INK}"/><path d="M28 14 L60 2 L92 14 L60 26 Z" fill="#2d3d78" ${OL}/><path d="M60 14 L88 17 V28" stroke="#ffcb2e" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="88" cy="30" r="3.5" fill="#ffcb2e" stroke="${INK}" stroke-width="1.5"/>`}</g></svg>`};
+function botMood(el,m){const o=el.querySelector('.bot');if(!o)return;o.classList.remove('happy','sad','think');void o.offsetWidth;if(m)o.classList.add(m)}
 const MSG={good:['מעולה!','בול!','כל הכבוד!','וואו, איזה מוח!','פצצה!','מדהים!','נהדר!','אלופים!','יש!'],
   retry:['כמעט! ננסה שוב?','לא נורא – עוד ניסיון אחד!','אולי רמז יעזור? אפשר לנסות שוב.'],
   fail:['לא נורא! ככה לומדים','טעויות עוזרות לנו לגדול','בפעם הבאה זה יצליח!'],
@@ -1344,8 +1358,8 @@ function starsHTML(n,max=3){let s='';for(let i=0;i<max;i++)s+=`<span class="${i<
 function renderHome(){
   const total=Object.values(DATA.best).reduce((a,b)=>a+b,0),d=daysLeft();
   $('home').innerHTML=`
-   <header class="cover"><div class="owl-wrap" id="homeOwl">${owlSVG()}</div>
-    <div class="label"><h1>פרופסור ינשופי</h1><p>מתאמנים למבחן של כיתה ג׳</p>
+   <header class="cover"><div class="bot-wrap" id="homeBot">${botSVG()}</div>
+    <div class="label"><h1>פרופסור רובוטי</h1><p>מתאמנים למבחן של כיתה ג׳</p>
      <dl><div><dt>כוכבים</dt><dd>${total} מתוך ${(TOPICS.length+1)*3}</dd></div><div><dt>מטבעות</dt><dd>${DATA.coins}</dd></div><div><dt>מדבקות</dt><dd>${DATA.stickers.length} מתוך ${STICKERS.length}</dd></div></dl></div></header>
    <div class="bubble-home">${d>0?`נשארו עוד <b>${d} ימים</b> למבחן. `:''}בחרו נושא. בכל סיבוב יש 10 שאלות חדשות, ואם נתקעים לוחצים על ״עזרה״.</div>
    <div class="topics">${TOPICS.map(t=>`<button class="tcard" data-topic="${t.id}">
@@ -1360,8 +1374,8 @@ function renderHome(){
   if($('goInstall'))$('goInstall').onclick=async()=>{SFX.click();const e=instEvt;if(!e)return;instEvt=null;e.prompt();try{await e.userChoice}catch(_){}renderHome()};
   $('goStore').onclick=()=>{SFX.click();renderStore();show('store')};
   $('goWardrobe').onclick=()=>{SFX.click();renderWardrobe();show('wardrobe')};
-  let taps=[];/* easter egg: three quick taps on the owl play the intro video */
-  $('homeOwl').onclick=()=>{owlMood($('homeOwl'),'happy');SFX.good();
+  let taps=[];/* easter egg: three quick taps on the bot play the intro */
+  $('homeBot').onclick=()=>{botMood($('homeBot'),'happy');SFX.good();
     const now=Date.now();taps=taps.filter(t=>now-t<900).concat(now);
     if(taps.length>=3){taps=[];playSplash()}};
 }
@@ -1375,10 +1389,10 @@ function startRound(tid){
   G_={tid,qs,i:0,score:0,correct:0,first:0,res:[],streak:0,coinsStart:DATA.coins};
   const t=TOPICS.find(t=>t.id===tid);
   $('tname').textContent=isMix?'אתגר מסכם':t.name;
-  $('owlMini').innerHTML=owlSVG();
+  $('botMini').innerHTML=botSVG();
   show('game');renderQ();say(P(MSG.start));
 }
-function say(txt,mood){$('bubble').innerHTML=txt;$('bubble').style.animation='none';void $('bubble').offsetWidth;$('bubble').style.animation='';if(mood)owlMood($('owlMini'),mood)}
+function say(txt,mood){$('bubble').innerHTML=txt;$('bubble').style.animation='none';void $('bubble').offsetWidth;$('bubble').style.animation='';if(mood)botMood($('botMini'),mood)}
 function renderProgress(){$('progress').innerHTML=G_.qs.map((q,i)=>`<i class="${G_.res[i]||(i===G_.i?'cur':'')}"></i>`).join('')}
 /* keep an exercise on one line: shrink its font until it fits the card */
 function fitBig(){document.querySelectorAll('#visual .bignum').forEach(el=>{el.style.fontSize='';
@@ -1514,7 +1528,7 @@ function endRound(){
   let newSt=null;if(stars===3){const left=STICKERS.filter(s=>!DATA.stickers.includes(s));if(left.length){newSt=P(left);DATA.stickers.push(newSt)}}
   save();
   const msg=stars===3?'אלופים! שליטה מלאה בנושא':stars===2?'עבודה מצוינת! עוד קצת אימון ונגיע ל-3 כוכבים':stars===1?'התחלה טובה! כדאי לשחק שוב ולהיעזר ברמזים':'לא נורא! כל סיבוב מלמד משהו חדש';
-  $('end').innerHTML=`<div class="endcard"><div class="marked"><div class="owl-wrap" id="endOwl">${owlSVG()}</div>
+  $('end').innerHTML=`<div class="endcard"><div class="marked"><div class="bot-wrap" id="endBot">${botSVG()}</div>
      <div class="grade" role="img" aria-label="${G_.correct} מתוך ${n}">${G_.correct}/${n}<svg viewBox="0 0 160 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M118 12C70-4 12 14 8 54c-3 38 52 52 96 44 40-7 58-38 44-62C138 16 104 6 62 16"/></svg></div></div>
     <div class="bigstars">${[0,1,2].map(i=>`<span class="${i<stars?'':'star-off'}">${STAR}</span>`).join('')}</div>
     <h2>${msg}</h2>
@@ -1522,7 +1536,7 @@ function endRound(){
     ${newSt?`<div class="newsticker">קיבלתם מדבקה חדשה לאוסף!<span class="em">${newSt}</span></div>`:''}
     <div class="row"><button class="btn primary" id="again">עוד סיבוב (שאלות חדשות)</button><button class="btn" id="toMenu">לתפריט</button></div></div>`;
   $('again').onclick=()=>{SFX.click();startRound(G_.tid)};$('toMenu').onclick=()=>{SFX.click();renderHome();show('home')};
-  show('end');setTimeout(()=>{owlMood($('endOwl'),stars>=2?'happy':'');if(stars>=2){SFX.win();confetti(160,.5,.25)}},300);
+  show('end');setTimeout(()=>{botMood($('endBot'),stars>=2?'happy':'');if(stars>=2){SFX.win();confetti(160,.5,.25)}},300);
 }
 
 /* ================== stickers & settings ================== */
@@ -1533,7 +1547,7 @@ function renderStickers(){
   $('stBack').onclick=()=>{renderHome();show('home')};
 }
 let instEvt=null;
-const APP_VERSION='v26'; /* keep in sync with VERSION in sw.js */
+const APP_VERSION='v27'; /* keep in sync with VERSION in sw.js */
 function renderSettings(){const S=DATA.settings;
   $('settings').innerHTML=`<div class="topbar"><button class="xbtn" id="setBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">הגדרות</h2></div>
    <div class="setcard"><h3>רמת השאלות בנושאים</h3><p>בכל סיבוב של נושא יש 10 שאלות.</p>
@@ -1552,12 +1566,12 @@ const RESET_STEPS=[
   {t:'בטוחים שרוצים לאפס?',p:'כל ההתקדמות, התלבושות, המדבקות והמטבעות יאבדו לנצח!',yes:'כן, לאפס',no:'אין סיכוי!'},
   {t:'אל תעשו את זה!',p:'תחשבו על כל העבודה שעשיתם! על כל הכוכבים ועל כל המדבקות...',yes:'כן, אני בטוח',no:'לא, אני לא רוצה לאפס'},
   {t:'הזדמנות אחרונה להתחרט!',p:'כל ההתקדמות תלך לאבדון. זה סופי, אי אפשר לשחזר!',yes:'כן, סופי!',no:'לא רוצה לאפס!'}];
-const owlCrying=()=>owlSVG().replace(/<\/g><\/svg>$/,'<path class="brow" d="M28 44 L55 34 M92 44 L65 34"/><path class="tear" d="M34 66 q-7 11 0 16 q7 -5 0 -16 Z"/><path class="tear" style="animation-delay:.8s" d="M86 66 q-7 11 0 16 q7 -5 0 -16 Z"/></g></svg>');
+const botCrying=()=>botSVG().replace(/<\/g><\/svg>$/,'<path class="brow" d="M28 44 L55 34 M92 44 L65 34"/><path class="tear" d="M34 66 q-7 11 0 16 q7 -5 0 -16 Z"/><path class="tear" style="animation-delay:.8s" d="M86 66 q-7 11 0 16 q7 -5 0 -16 Z"/></g></svg>');
 function closeResetOverlays(){document.querySelectorAll('.rov').forEach(e=>e.remove())}
 function resetStep(i){const st=RESET_STEPS[i],ov=document.createElement('div');ov.className='modal rov';ov.style.zIndex=90+i;
-  ov.innerHTML=`<div class="mbox"><div class="rowl">${owlCrying()}</div><h3>${st.t}</h3><p>${st.p}</p>
+  ov.innerHTML=`<div class="mbox"><div class="rbot">${botCrying()}</div><h3>${st.t}</h3><p>${st.p}</p>
    <div class="rbtns"><button class="btn yes" data-y>${st.yes}</button><button class="btn no" data-n>${st.no}</button></div></div>`;
-  document.body.appendChild(ov);const o=ov.querySelector('.owl');if(o)o.classList.add('sad');
+  document.body.appendChild(ov);const o=ov.querySelector('.bot');if(o)o.classList.add('sad');
   ov.querySelector('[data-n]').onclick=()=>{SFX.click();closeResetOverlays()};
   ov.querySelector('[data-y]').onclick=()=>{SFX.click();if(i<RESET_STEPS.length-1)resetStep(i+1);else doReset()};
   ov.onclick=e=>{if(e.target===ov)closeResetOverlays()}}
@@ -1582,47 +1596,47 @@ function renderStore(msg){
     if(!next)return `<div class="scard"><div class="shead">${c.name}</div><div class="sdone"><b>${STAR}</b>קניתם את כל ה${c.name}!</div>${progDots(c.id)}</div>`;
     const can=DATA.coins>=next.price;
     return `<div class="scard"><div class="shead">${c.name}</div>
-      <div class="sowl">${owlSVG(Object.assign({},DATA.outfit,{[c.id]:next.id}))}</div>
+      <div class="sbot">${botSVG(Object.assign({},DATA.outfit,{[c.id]:next.id}))}</div>
       <div class="sname">${next.name}</div>${progDots(c.id)}
       <button class="btn ${can?'green':''}" data-buy="${next.id}" ${can?'':'disabled'}>${can?`קנייה ב-${next.price} ${COIN}`:`${next.price} ${COIN}<small>חסרים עוד ${next.price-DATA.coins}</small>`}</button></div>`}).join('');
-  $('store').innerHTML=`<div class="topbar"><button class="xbtn" id="shBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">החנות של ינשופי</h2><span class="chip">${COIN} ${DATA.coins}</span></div>
-   <div class="stop"><div class="owl-wrap" id="shOwl">${owlSVG()}</div></div>
+  $('store').innerHTML=`<div class="topbar"><button class="xbtn" id="shBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">החנות של רובוטי</h2><span class="chip">${COIN} ${DATA.coins}</span></div>
+   <div class="stop"><div class="bot-wrap" id="shBot">${botSVG()}</div></div>
    <div class="bubble-home">${msg||'אספו מטבעות '+COIN+' בתשובות נכונות וקנו לי בגדים חדשים! אחרי כל קנייה יופיע פריט חדש בחנות.'}</div>
    <div class="shopgrid">${cards}</div>
    <div class="row"><button class="btn ward" id="shWard">לארון הבגדים</button></div>`;
   $('shBack').onclick=()=>{SFX.click();renderHome();show('home')};
   $('shWard').onclick=()=>{SFX.click();renderWardrobe();show('wardrobe')};
-  $('shOwl').onclick=()=>{owlMood($('shOwl'),'happy');SFX.good()};
+  $('shBot').onclick=()=>{botMood($('shBot'),'happy');SFX.good()};
   $('store').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buyItem(b.dataset.buy));
 }
 function buyItem(id){
   const it=ITEM[id];if(!it||DATA.owned.includes(id)||DATA.coins<it.price)return;
   DATA.coins-=it.price;DATA.owned.push(id);DATA.outfit[it.cat]=id;save();
-  renderStore(it.cat==='color'?`יש! ינשופי בצבע <b>${it.name}</b> עכשיו אפשר להחליף צבע בארון`
-    :`יש! קניתם <b>${it.name}</b>ינשופי כבר לובש את זה. אפשר להחליף בגדים בארון`);
-  SFX.win();confetti(90,.5,.3);setTimeout(()=>owlMood($('shOwl'),'happy'),50);
+  renderStore(it.cat==='color'?`יש! רובוטי בצבע <b>${it.name}</b> עכשיו. אפשר להחליף צבע בארון.`
+    :`יש! קניתם <b>${it.name}</b>. רובוטי כבר לובש את זה. אפשר להחליף בגדים בארון.`);
+  SFX.win();confetti(90,.5,.3);setTimeout(()=>botMood($('shBot'),'happy'),50);
   scrollTo({top:0,behavior:'smooth'});
 }
 function renderWardrobe(){
   const secs=CATS.map(c=>{const cur=DATA.outfit[c.id];
     return `<div class="wsec"><div class="wtitle">${c.name}</div><div class="wrow">
-      <button class="wtile ${!cur?'on':''}" data-cat="${c.id}" data-id="">${c.id==='color'?owlSVG({})+'<small>סגול (רגיל)</small>':IC.none+'<small>בלי</small>'}</button>
+      <button class="wtile ${!cur?'on':''}" data-cat="${c.id}" data-id="">${c.id==='color'?botSVG({})+'<small>כסוף (רגיל)</small>':IC.none+'<small>בלי</small>'}</button>
       ${ITEMS.filter(i=>i.cat===c.id).map(i=>DATA.owned.includes(i.id)
         ?`<button class="wtile ${cur===i.id?'on':''}" data-cat="${c.id}" data-id="${i.id}">${itemSVG(i)}<small>${i.name}</small></button>`
         :`<div class="wtile lock" title="אפשר לקנות בחנות">${IC.lock}</div>`).join('')}</div></div>`}).join('');
   $('wardrobe').innerHTML=`<div class="topbar"><button class="xbtn" id="wBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">ארון הבגדים</h2></div>
-   <div class="stop sticky"><div class="owl-wrap" id="wOwl">${owlSVG()}</div></div>
+   <div class="stop sticky"><div class="bot-wrap" id="wBot">${botSVG()}</div></div>
    ${DATA.owned.length?'':'<div class="bubble-home" style="margin-top:12px">הארון עדיין ריק… קנו לי משהו בחנות!</div>'}
    ${secs}
    <div class="row"><button class="btn store" id="wStore">לחנות</button><button class="btn" id="wNone">להוריד הכל</button></div>`;
   $('wBack').onclick=()=>{SFX.click();renderHome();show('home')};
   $('wStore').onclick=()=>{SFX.click();renderStore();show('store')};
   $('wNone').onclick=()=>{DATA.outfit=DATA.outfit.color?{color:DATA.outfit.color}:{};save();SFX.click();renderWardrobe()};
-  $('wOwl').onclick=()=>{owlMood($('wOwl'),'happy');SFX.good()};
+  $('wBot').onclick=()=>{botMood($('wBot'),'happy');SFX.good()};
   $('wardrobe').querySelectorAll('button.wtile').forEach(b=>b.onclick=()=>{
     const c=b.dataset.cat,id=b.dataset.id;if(id)DATA.outfit[c]=id;else delete DATA.outfit[c];save();SFX.click();
     b.parentNode.querySelectorAll('.wtile').forEach(t=>t.classList.toggle('on',t===b));
-    $('wOwl').innerHTML=owlSVG();owlMood($('wOwl'),id?'happy':'')});
+    $('wBot').innerHTML=botSVG();botMood($('wBot'),id?'happy':'')});
 }
 
 function openModal(h){$('mbox').innerHTML=h;$('modal').classList.remove('hidden')}
@@ -1638,14 +1652,17 @@ DATA.music=false;save();
 $('prevBtn').onclick=()=>{SFX.click();skipSong(-1)};
 $('nextBtn').onclick=()=>{SFX.click();skipSong(1)};
 syncAudioBtns();
-/* easter egg video – loaded only when needed; music pauses while it plays */
-function playSplash(){const sp=$('splash'),v=$('splashVid');if(!sp.hidden)return;
+/* easter egg: a short drawn intro; music pauses while it plays */
+function playSplash(){const sp=$('splash');if(!sp.hidden)return;
   const wasMusic=DATA.music&&!bgm.paused;if(wasMusic)bgm.pause();
-  v.src='video/splash.mp4';sp.classList.remove('out');sp.hidden=false;
-  let done=false;const end=()=>{if(done)return;done=true;sp.classList.add('out');
-    setTimeout(()=>{sp.hidden=true;v.pause();v.removeAttribute('src');v.load()},550);if(wasMusic)bgm.play().catch(()=>{})};
-  v.onended=end;v.onerror=end;$('splashSkip').onclick=end;
-  const pr=v.play();if(pr&&pr.catch)pr.catch(end);}
+  const spots=[[8,14],[58,9],[30,24],[62,19],[62,84],[60,74],[8,80],[34,90]];
+  $('splashStage').innerHTML=spots.map(([x,y],i)=>{const a=R(2,10),b=R(2,10);return `<b style="left:${x}%;top:${y}%;animation-delay:${(.15+i*.18).toFixed(2)}s">${i%2?`${a*b} : ${b} = ${a}`:`${a} × ${b} = ${a*b}`}</b>`}).join('')
+    +`<div class="hero-bot">${botSVG()}</div><h2>פרופסור רובוטי</h2>`;
+  sp.classList.remove('out');sp.hidden=false;
+  const ts=[setTimeout(()=>{botMood($('splashStage'),'happy');SFX.win();confetti(120,.5,.4)},2700),setTimeout(()=>end(),6000)];
+  let done=false;function end(){if(done)return;done=true;ts.forEach(clearTimeout);sp.classList.add('out');
+    setTimeout(()=>{sp.hidden=true;$('splashStage').innerHTML=''},550);if(wasMusic)bgm.play().catch(()=>{})}
+  $('splashSkip').onclick=end}
 renderHome();
 /* PWA install button: shown on the home screen only when the browser offers installation */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if($('home').classList.contains('active'))renderHome()});
