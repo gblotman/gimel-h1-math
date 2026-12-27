@@ -1,9 +1,12 @@
 // Bump VERSION when deploying changes so clients refresh the cache.
 // Also update APP_VERSION in index.html (shown on the settings screen).
-const VERSION = 'v25';
+const VERSION = 'v26';
 const CACHE = 'owl-math-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'fonts/suez-one-hebrew-400-normal.woff2',
+  'fonts/gveret-levin-hebrew-400-normal.woff2', 'fonts/gveret-levin-latin-400-normal.woff2',
+  'fonts/assistant-hebrew-wght-normal.woff2', 'fonts/assistant-latin-wght-normal.woff2'];
 
 const MUSIC = [1, 2, 3, 4, 5, 6, 7].map(n => 'music/song' + n + '.mp3');
 const VIDEO = ['video/poster.jpg', 'video/splash.mp4'];
@@ -23,8 +26,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
-  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (!sameOrigin && !isFont) return;
+  if (!sameOrigin) return;
   // Audio uses Range requests: answer them from the cached full file.
   if (req.headers.has('range')) {
     e.respondWith(caches.match(req.url).then(async hit => {

@@ -6,46 +6,53 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#7c4dff">
+<meta name="theme-color" content="#ffcb2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ינשופי">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>פרופסור ינשופי – הכנה למבחן כיתה ג׳</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Suez One';src:url(fonts/suez-one-hebrew-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+/* Hebrew only: Suez One has old-style digits (0 reads as o), so numbers always come from Assistant */
+@font-face{font-family:'Gveret Levin';src:url(fonts/gveret-levin-hebrew-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Gveret Levin';src:url(fonts/gveret-levin-latin-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+2215}
+@font-face{font-family:'Assistant';src:url(fonts/assistant-hebrew-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';src:url(fonts/assistant-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212,U+2215}
+/* A school maths notebook: yellow cover, squared paper, navy ink, and the owl marks in red pen. */
 :root{
-  --ink:#2d2250; --ink2:#5b5480; --purple:#7c4dff; --purpled:#5a2fd6;
-  --green:#22c55e; --greend:#15803d; --red:#ff5d73; --redd:#d93a52;
-  --yellow:#ffc928; --yellowd:#e0a800; --card:#ffffff; --soft:#f4f0ff;
+  --ink:#1b2856; --ink2:#525d85; --line:#dde8f4; --rule:#b9cce2;
+  --cover:#ffcb2e; --note:#fff2a8; --pen:#d2302c; --blue:#2b62c9; --bluel:#e4edfb;
+  --green:#1f7f55; --greenl:#d9f0e2; --redl:#fce3e0; --paper:#fff;
+  --sq:24px; --display:'Suez One',serif; --num:'Assistant',sans-serif; --hand:'Gveret Levin',cursive;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:'Rubik',system-ui,sans-serif;color:var(--ink);
-  background:linear-gradient(160deg,#fff4c9 0%,#ffd9ec 45%,#cbe8ff 100%);
+  font-family:'Assistant',system-ui,sans-serif;font-weight:500;font-synthesis:none;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:var(--sq) var(--sq);background-position:center top;
   min-height:100vh;min-height:100dvh;overflow-x:hidden;
 }
 button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inherit}
-.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bg-deco span{position:absolute;font-size:34px;opacity:.22;animation:floaty 9s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ico{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.3em}
+.star{width:1em;height:1em;vertical-align:-.12em;fill:var(--cover);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.star-off .star{fill:var(--paper);stroke:var(--rule)}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:14px 14px 28px;
-  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:14px 16px 24px;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
 #splash{position:fixed;inset:0;z-index:9999;background:#120a24;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
 #splash[hidden]{display:none}
 #splash.out{opacity:0;pointer-events:none}
 #splash video{width:100%;height:100%;object-fit:cover;background:#120a24}
 @media (min-aspect-ratio:1/1){#splash video{object-fit:contain}}
-.splash-skip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;border:none;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;font-family:inherit;backdrop-filter:blur(4px)}
-.screen{display:none;animation:pop .35s ease}
+.splash-skip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;border:none;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:16px;padding:10px 14px}
+.screen{display:none}
 .screen.active{display:block}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.disclaimer{margin:24px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
 
-.disclaimer{margin:18px 6px 0;font-size:13px;line-height:1.5;color:var(--ink2);text-align:center;opacity:.85}
 /* owl */
 .owl{width:100%;height:100%;overflow:visible}
 .owl .owl-b{transform-box:fill-box;transform-origin:50% 100%}
@@ -61,201 +68,215 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 .owl.think .pup{transform:translate(3px,-4px);transition:transform .3s}
 .pup{transition:transform .3s}
 
-/* home */
-.hero{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
-.hero .owl-wrap{width:96px;height:104px;flex:0 0 auto;filter:drop-shadow(0 6px 0 rgba(45,34,80,.12))}
-.hero h1{margin:0;font-size:clamp(28px,6vw,44px);font-weight:900;line-height:1.05;
-  background:linear-gradient(90deg,#7c4dff,#ff4fa3 60%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:4px 0 0;font-weight:500;color:var(--ink2);font-size:15px}
-.bubble-home{background:#fff;border-radius:20px;padding:12px 16px;font-weight:500;box-shadow:0 4px 0 rgba(45,34,80,.08);margin-bottom:12px;position:relative;font-size:16px}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.chip{background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;box-shadow:0 3px 0 rgba(45,34,80,.1);font-size:15px;display:inline-flex;align-items:center;gap:6px}
-.chip.count{background:var(--ink);color:#fff}
-.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.tcard{position:relative;border:none;text-align:right;background:#fff;border-radius:22px;padding:14px 14px 12px;
-  box-shadow:0 6px 0 var(--cd), 0 10px 20px rgba(45,34,80,.08);border-top:7px solid var(--c);transition:transform .12s;overflow:hidden}
-.tcard:hover{transform:translateY(-3px) rotate(-.5deg)}
-.tcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--cd)}
-.tcard .ic{font-size:36px;display:block;margin-bottom:4px}
-.tcard .nm{font-weight:800;font-size:18px;display:block}
-.tcard .sb{font-size:13px;color:var(--ink2);display:block;margin-top:2px;min-height:34px}
-.tcard .st{margin-top:6px;font-size:18px;letter-spacing:2px}
-.tcard::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.09;left:-26px;bottom:-30px}
-.star-off{filter:grayscale(1);opacity:.3}
-.bigbtn{display:block;width:100%;border:none;border-radius:22px;padding:16px;margin-top:14px;font-size:20px;font-weight:800;color:#fff;
-  background:linear-gradient(90deg,#ff8a00,#ff4fa3);box-shadow:0 6px 0 #c2366f;transition:transform .08s}
-.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #c2366f}
-.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.btn{border:none;border-radius:16px;padding:12px 16px;font-size:16px;font-weight:700;background:#fff;box-shadow:0 4px 0 rgba(45,34,80,.15);transition:transform .08s;flex:1 1 auto}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(45,34,80,.15)}
-.btn.primary{background:var(--purple);color:#fff;box-shadow:0 5px 0 var(--purpled)}
-.btn.green{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greend)}
-.audioctl{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;padding:6px 0 28px}
-.audioctl button{width:44px;height:44px;border:none;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 3px 0 rgba(45,34,80,.2)}
-.audioctl button.off{opacity:.55}
-.musicgrp{display:flex;gap:12px;direction:ltr}
-.audioctl button.skip{font-size:16px;color:var(--ink2)}
-.musicgrp.muted .skip{display:none}
+/* home: the notebook cover with its name label, then a table of contents */
+.cover{display:flex;align-items:flex-end;gap:12px;background:var(--cover);
+  margin:calc(-1*max(14px,env(safe-area-inset-top))) 0 0;padding:max(24px,calc(env(safe-area-inset-top) + 12px)) 0 0;
+  box-shadow:0 0 0 100vmax var(--cover);clip-path:inset(0 -100vmax)}
+.cover .owl-wrap{width:108px;height:118px;flex:0 0 auto;margin-bottom:-4px;cursor:pointer}
+.label{flex:1;min-width:0;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:12px 14px 8px;margin-bottom:22px}
+.label h1{margin:0;font:800 clamp(27px,7.4vw,40px)/1.1 var(--display)}
+.label p{margin:4px 0 8px;font-size:16px;color:var(--ink2);line-height:1.3}
+.label dl{margin:0;display:flex;flex-wrap:wrap}
+.label dl div{display:flex;flex:1 1 100%;justify-content:space-between;border-top:1px solid var(--rule);padding:4px 0;font-size:16px}
+.label dt{color:var(--ink2)}.label dd{margin:0;font-weight:700}
+.bubble-home{margin:18px 0;font-size:18px;line-height:1.45;max-width:60ch}
+.chip{font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.topics{border-top:2px solid var(--ink);display:grid;background:var(--paper)}
+.tcard{display:grid;grid-template-columns:66px 1fr auto;align-items:center;text-align:right;width:100%;min-height:72px;padding:0;
+  background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0}
+.tcard .ic{align-self:stretch;display:grid;place-items:center;border-inline-end:2px solid #ec8f8a}
+.tcard .ic svg{width:44px;height:44px}
+.tcard .tx{padding:8px 14px}
+.tcard .nm{font:800 20px/1.2 var(--display);display:block}
+.tcard .sb{font-size:15px;color:var(--ink2);display:block;line-height:1.3;margin-top:2px}
+.tcard .st{font-size:19px;display:flex;gap:2px;padding-inline-end:4px}
+.tcard:active{background:var(--note)}
+@media (hover:hover){.tcard:hover{background:var(--note)}}
+.tcard.exam{background:var(--ink);color:#fff;border-bottom-color:var(--ink)}
+.tcard.exam .sb{color:#cdd6f0}
+.tcard.exam .ic{border-inline-end-color:rgba(255,255,255,.35)}
+.tcard.exam .star{stroke:var(--cover)}
+.tcard.exam .star-off .star{fill:none;stroke:#8c99c7}
+.tcard.exam:active,.tcard.exam:hover{background:#26366f}
+.homenav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.homenav button{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:12px 2px 9px;font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px}
+.homenav .ico{width:28px;height:28px}
+.homenav button:active{background:var(--note)}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);border-radius:8px;padding:12px 16px;font-size:18px;font-weight:700;background:var(--paper);flex:1 1 auto}
+.btn:active,.key:active,.choice:active{transform:translateY(2px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{border-color:var(--rule);color:var(--ink2);cursor:default}
 .btn.small{flex:0 0 auto;padding:10px 14px}
+.audioctl{position:relative;z-index:1;display:flex;justify-content:center;gap:4px;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+.audioctl button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--ink)}
+.audioctl button.off{color:var(--ink2)}
+.musicgrp{display:flex;gap:4px;direction:ltr}
+.musicgrp.muted .skip{display:none}
 
 /* game */
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.xbtn{width:44px;height:44px;border-radius:14px;border:none;background:#fff;font-size:20px;font-weight:800;box-shadow:0 3px 0 rgba(45,34,80,.15);flex:0 0 auto}
-.tname{flex:1;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.streak{background:linear-gradient(90deg,#ff8a00,#ff3d3d);color:#fff;border-radius:999px;padding:5px 11px;font-weight:800;font-size:14px;display:none;animation:pop .3s}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.xbtn{width:44px;height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);font-size:18px;font-weight:800;flex:0 0 auto}
+.tname,h2.ttl{flex:1;font:800 22px/1.15 var(--display);margin:0}
+.tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.streak{color:var(--pen);font:400 21px/1 var(--hand);display:none;white-space:nowrap}
 .streak.on{display:inline-block}
-.progress{display:flex;gap:5px;margin-bottom:12px}
-.progress i{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.75);box-shadow:inset 0 2px 0 rgba(45,34,80,.08);transition:background .3s}
-.progress i.cur{background:var(--yellow);animation:pulse 1.2s infinite}
-.progress i.ok{background:var(--green)}
-.progress i.half{background:#9be15d}
-.progress i.bad{background:var(--red)}
-@keyframes pulse{50%{opacity:.55}}
-.qcard{background:#fff;border-radius:26px;padding:16px 16px 14px;box-shadow:0 8px 0 rgba(45,34,80,.1),0 14px 30px rgba(45,34,80,.08);position:relative}
-.qhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.progress{display:flex;margin-bottom:16px;border:1.5px solid var(--ink);background:var(--paper)}
+.progress i{flex:1;height:24px;display:grid;place-items:center;font:700 15px/1 'Assistant',sans-serif;border-inline-start:1px solid var(--rule)}
+.progress i:first-child{border:0}
+.progress i.cur{background:var(--cover)}
+.progress i.ok{background:var(--green);color:#fff}
+.progress i.half{background:var(--greenl);color:var(--green)}
+.progress i.bad{background:var(--redl);color:var(--pen)}
+.progress i.ok::after,.progress i.half::after{content:"✓"}
+.progress i.bad::after{content:"✕"}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .owl-mini{width:58px;height:64px;flex:0 0 auto}
-.bubble{background:var(--soft);border-radius:18px;border-top-right-radius:4px;padding:9px 13px;font-weight:500;font-size:15px;line-height:1.45;flex:1;min-height:40px;animation:pop .3s}
-.qnum{font-size:13px;color:var(--ink2);font-weight:700;margin:2px 0 6px}
-.hardtag{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;font-size:12px;color:#fff;background:linear-gradient(135deg,#ff8a00,#ff4fa3);box-shadow:0 2px 0 #c2366f;vertical-align:1px}
-.prompt{font-size:clamp(19px,4.6vw,24px);font-weight:700;line-height:1.5}
-.prompt .hl{color:#e8457d;font-weight:900}
+.bubble{color:var(--pen);font:400 25px/1.15 var(--hand);flex:1;min-height:40px;display:flex;align-items:center;animation:pop .25s}
+.bubble svg{margin:0 4px}
+.qnum{font-size:16px;color:var(--ink2);font-weight:600;margin:2px 0 4px;display:flex;flex-wrap:wrap;gap:2px 12px}
+.hardtag{color:var(--pen);font-weight:700}
+.prompt{font-size:clamp(21px,5.2vw,26px);font-weight:700;line-height:1.45}
+.prompt .hl{background:linear-gradient(transparent 12%,#ffe36b 12%,#ffe36b 90%,transparent 90%);padding:0 3px}
 .eq{unicode-bidi:isolate;direction:ltr;display:inline-block;font-weight:800;letter-spacing:.5px}
-.visual{margin:12px 0 4px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.visual{margin:16px 0 4px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 .visual:empty{display:none}
-.bignum{font-size:clamp(34px,9vw,52px);font-weight:900;letter-spacing:3px;direction:ltr;unicode-bidi:isolate;color:var(--purple);
-  background:var(--soft);padding:6px 22px;border-radius:20px;display:inline-flex;align-items:center;gap:12px}
-.bignum .slot{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;border:max(2px,.11em) dashed #ff4fa3;line-height:1;color:#ff4fa3;font-size:.7em}
-.digit-tiles{display:flex;gap:10px;direction:ltr}
-.digit-tiles b{width:58px;height:64px;display:grid;place-items:center;font-size:34px;background:#fff7d6;border:3px solid var(--yellow);border-radius:16px;box-shadow:0 4px 0 var(--yellowd)}
-.digit-tiles.nums{flex-wrap:wrap;justify-content:center}
-.digit-tiles.nums b{width:auto;min-width:58px;padding:0 10px;font-size:26px}
+.bignum{font:800 clamp(36px,10vw,54px)/1.2 var(--num);letter-spacing:2px;direction:ltr;unicode-bidi:isolate;
+  padding:6px 10px;display:inline-flex;align-items:center;gap:12px;white-space:nowrap;max-width:none}
+.bignum .slot{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;border:2px dashed var(--ink);background:var(--note);line-height:1;font-size:.7em}
 .bignum.long{font-size:clamp(22px,6.2vw,40px);letter-spacing:1px;gap:8px;justify-content:center}
-.bignum{white-space:nowrap;max-width:none}
-.seq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;direction:rtl}
-.seq .c{min-width:58px;height:58px;padding:0 8px;display:grid;place-items:center;border-radius:16px;background:#e3f8fc;border:3px solid #00b8d4;font-weight:900;font-size:22px;direction:ltr}
-.seq .c.q{background:#fff0f7;border:3px dashed #ff4fa3;color:#ff4fa3}
-.seq .c.target{background:#f1e9ff;border:3px solid var(--purple);color:var(--purple)}
-.seq .c.blank{background:#f5f5f5;border:3px dashed #bbb;color:#bbb}
-.seq .ar{display:inline-flex;align-items:center;color:#00b8d4}
-.seq .ar svg{width:30px;height:22px;display:block}
+.digit-tiles{display:flex;gap:10px;direction:ltr}
+.digit-tiles b{width:56px;height:68px;display:grid;place-items:center;font:800 36px/1 var(--num);background:var(--paper);border:2px solid var(--ink);border-radius:5px}
+.digit-tiles.nums{flex-wrap:wrap;justify-content:center}
+.digit-tiles.nums b{width:auto;min-width:58px;height:56px;padding:0 12px;font-size:26px}
+.seq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 4px;direction:rtl}
+.seq .c{min-width:56px;height:56px;padding:0 8px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);font:800 23px/1 var(--num);direction:ltr}
+.seq .c.q{background:var(--note);border-style:dashed}
+.seq .c.target{background:var(--bluel);border-color:var(--blue);color:var(--blue)}
+.seq .c.blank{border:2px dashed var(--rule);color:var(--ink2)}
+.seq .ar{display:inline-flex;align-items:center;color:var(--ink)}
+.seq .ar svg{width:22px;height:16px;display:block}
 .blocks{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;justify-content:center;direction:ltr}
 .bgroup{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;max-width:260px}
-.hund{width:60px;height:60px;border:2px solid #5a2fd6;background-color:#b9a3ff;
-  background-image:linear-gradient(#5a2fd6 1px,transparent 1px),linear-gradient(90deg,#5a2fd6 1px,transparent 1px);background-size:5.8px 5.8px;border-radius:3px}
-.ten{width:8px;height:60px;border:2px solid #d97706;background-color:#ffd166;background-image:linear-gradient(#d97706 1px,transparent 1px);background-size:100% 5.8px;border-radius:2px}
-.unit{width:9px;height:9px;border:2px solid #0f9d58;background:#7be3a4;border-radius:2px}
+.hund{width:60px;height:60px;border:2px solid #1d489a;background-color:#a9c5f5;
+  background-image:linear-gradient(#1d489a 1px,transparent 1px),linear-gradient(90deg,#1d489a 1px,transparent 1px);background-size:5.8px 5.8px}
+.ten{width:8px;height:60px;border:2px solid #b06a00;background-color:#ffd166;background-image:linear-gradient(#b06a00 1px,transparent 1px);background-size:100% 5.8px}
+.unit{width:9px;height:9px;border:2px solid #14663f;background:#7bd3a0}
 .units{display:grid;grid-template-columns:repeat(5,9px);gap:3px}
-.dots{display:grid;gap:7px;padding:12px;background:var(--soft);border-radius:18px;direction:ltr}
-.dots i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9ec4,#ff4fa3);box-shadow:0 2px 0 #c2366f}
+.sw{display:inline-block;width:12px;height:12px;border:2px solid;vertical-align:-1px}
+.sw.h{background:#a9c5f5;border-color:#1d489a}.sw.t{background:#ffd166;border-color:#b06a00}.sw.u{background:#7bd3a0;border-color:#14663f}
+.dots{display:grid;gap:7px;padding:12px;direction:ltr;background:var(--paper)}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--blue)}
 .angbox{display:flex;flex-direction:column;align-items:center;gap:4px}
 .angbox svg{width:min(220px,62vw);height:auto;max-height:200px}
 .angs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .angs .angbox svg{width:min(190px,42vw)}
 .angs.three .angbox svg{width:min(150px,38vw);max-height:150px}
-.alabel{font-weight:900;font-size:20px;background:var(--ink);color:#fff;border-radius:999px;width:34px;height:34px;display:grid;place-items:center}
-.corner{fill:rgba(255,201,40,.45);stroke:#e0a800;stroke-width:2;stroke-dasharray:5 4;opacity:0;transition:opacity .25s}
+.alabel{font:800 22px/1.2 var(--display);background:var(--paper);padding:0 6px}
+.corner{fill:rgba(255,203,46,.45);stroke:#a87800;stroke-width:2;stroke-dasharray:5 4;opacity:0;transition:opacity .25s}
 .show-corner .corner{opacity:1}
-.toolbtn{border:2px dashed var(--yellowd);background:#fff9e0;border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px}
-.toolbtn.on{background:var(--yellow)}
+.toolbtn{border:2px dashed var(--ink);background:var(--paper);border-radius:4px;padding:10px 14px;font-weight:700;font-size:16px}
+.toolbtn.on{background:var(--cover);border-style:solid}
 .vcol{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
-.drawbox svg{width:min(340px,86vw);height:auto;touch-action:none;background:var(--soft);border-radius:20px;cursor:grab}
-.drawbox input[type=range]{width:min(320px,80vw);accent-color:var(--purple);height:30px}
+.drawbox svg{width:min(340px,86vw);height:auto;touch-action:none;border:2px solid var(--ink);background:var(--paper);cursor:grab}
+.drawbox input[type=range]{width:min(320px,80vw);accent-color:var(--ink);height:30px}
 .handle-ring{animation:ring 1.4s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.9);opacity:0}}
 .shape svg{width:min(260px,72vw);height:auto}
-.shape .cdot{fill:#fff;stroke:var(--purple);stroke-width:3;cursor:pointer}
-.shape .cdot.m{fill:#22c55e;stroke:#15803d}
+.shape .cdot{fill:#fff;stroke:var(--ink);stroke-width:3;cursor:pointer}
+.shape .cdot.m{fill:var(--cover)}
 .show-corner .shape .cdot{opacity:.35}
 .shape .corner{stroke-width:2.5}
-.installrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 6px;padding:8px 14px;max-width:max-content;background:#fff;border:2px dashed #c9bbff;border-radius:16px;font-size:13px;font-weight:700;color:var(--ink2)}
-.installrow .btn{flex:none;width:auto;padding:6px 14px;font-size:14px;box-shadow:none;border:2px solid #c9bbff}
-.appver{text-align:center;font-size:11px;color:var(--ink2);opacity:.6;margin:6px 0 2px}
+.installrow{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-size:16px;color:var(--ink2)}
+.installrow .btn{flex:none;padding:8px 14px;font-size:16px}
+.appver{text-align:center;font-size:14px;color:var(--ink2);margin:10px 0 2px}
 .clock svg{width:min(200px,56vw);height:auto}
-.vnote{font-size:13px;color:var(--ink2);text-align:center}
-.wordnum{font-size:clamp(22px,6vw,32px);font-weight:900;color:var(--purple);text-align:center;background:#f3efff;border:3px dashed #c9bbff;border-radius:18px;padding:12px 18px;line-height:1.4}
-.wlab{font-size:17px;font-weight:700;line-height:1.3}
-.wallet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:460px;direction:ltr;background:#fff7d6;border:3px solid var(--yellow);border-radius:20px;padding:12px}
-.wallet .note{display:grid;place-items:center;width:74px;height:40px;border-radius:8px;font-weight:900;font-size:18px;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);border:2px solid rgba(255,255,255,.6)}
-.wallet .m100{background:#e0a800}.wallet .m50{background:#22a06b}.wallet .m20{background:#e25b5b}
+.vnote{font-size:15px;color:var(--ink2);text-align:center}
+.wordnum{font:800 clamp(23px,6.4vw,33px)/1.35 var(--display);text-align:center;padding:8px 4px}
+.wlab{font-size:18px;font-weight:700;line-height:1.3}
+.wallet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:460px;direction:ltr;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:12px}
+.wallet .note{display:grid;place-items:center;width:78px;height:42px;border-radius:3px;font:800 19px/1 var(--num);color:#fff;outline:1.5px solid rgba(255,255,255,.55);outline-offset:-5px}
+.wallet .m100{background:#b05f14}.wallet .m50{background:#1f7f55}.wallet .m20{background:#c23b36}
 .coin-ic{width:1.05em;height:1.05em;vertical-align:-.17em;display:inline-block}
-.wallet .coin{display:grid;place-items:center;border-radius:50%;font-weight:900;color:#5a4400;box-shadow:0 3px 0 rgba(0,0,0,.18);border:3px solid #c9a227;background:radial-gradient(circle at 35% 30%,#fff6c2,#f2cc4a)}
-.wallet .m10{width:46px;height:46px;font-size:17px}.wallet .m5{width:42px;height:42px;font-size:16px}.wallet .m2{width:36px;height:36px;font-size:15px}.wallet .m1{width:32px;height:32px;font-size:14px;border-color:#a8a8a8;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf);color:#444}
+.wallet .coin{display:grid;place-items:center;border-radius:50%;font:800 16px/1 var(--num);color:#4d3a00;border:3px solid #b88d14;background:#f7d65c}
+.wallet .m10{width:46px;height:46px}.wallet .m5{width:42px;height:42px}.wallet .m2{width:36px;height:36px}.wallet .m1{width:32px;height:32px;border-color:#8f949e;background:#dfe2e7;color:#333}
 
-.hints{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.hint{background:#fff9e0;border:2px solid var(--yellow);border-radius:16px;padding:9px 12px;font-size:16px;line-height:1.5;animation:pop .35s;display:flex;gap:8px}
-.hint .hn{flex:0 0 auto;font-weight:900;color:var(--yellowd)}
-.vert{direction:ltr;display:inline-grid;font-weight:800;font-size:22px;font-family:ui-monospace,monospace;text-align:right;margin-top:4px;line-height:1.25}
-.vert .ln{border-top:3px solid var(--ink);margin-top:2px}
-.hintbtn{margin-top:10px;border:none;background:var(--yellow);color:var(--ink);font-weight:800;font-size:16px;border-radius:14px;padding:10px 16px;box-shadow:0 4px 0 var(--yellowd)}
-.hintbtn:disabled{opacity:.45;box-shadow:none}
+.hints{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hint{background:var(--note);padding:10px 14px;font-size:18px;line-height:1.5;animation:pop .25s;display:flex;gap:10px}
+.hint .hn{flex:0 0 auto;font:800 19px/1.4 var(--num)}
+.vert{direction:ltr;display:inline-grid;font-weight:700;font-size:22px;font-family:ui-monospace,monospace;text-align:right;margin-top:4px;line-height:1.25;white-space:pre}
+.vert .ln{border-top:2px solid var(--ink);margin-top:2px}
+.hintbtn{margin-top:14px;border:0;background:var(--cover);font-weight:700;font-size:17px;border-radius:8px;padding:10px 16px;display:inline-flex;align-items:center;gap:8px}
+.hintbtn:disabled{background:#e9edf3;color:var(--ink2);cursor:default}
 .hintbtn.glow{animation:glow 1s infinite}
-@keyframes glow{50%{box-shadow:0 4px 0 var(--yellowd),0 0 0 6px rgba(255,201,40,.45)}}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,203,46,.5)}}
 
-.answer{margin-top:14px}
-.ansbox{background:#fff;border-radius:20px;height:66px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;direction:ltr;
-  box-shadow:inset 0 -4px 0 rgba(45,34,80,.08);border:3px solid #e6e0ff;max-width:360px;margin:0 auto 10px;letter-spacing:2px}
-.ansbox.empty::after{content:"?";color:#cfc6f5}
+.answer{margin-top:16px}
+/* four squares, filled from the units side like in a real notebook */
+.ansbox{display:grid;grid-template-columns:repeat(4,56px);width:max-content;margin:0 auto 14px;direction:ltr;background:var(--paper);border:2px solid var(--ink)}
+.ansbox i{height:60px;display:grid;place-items:center;font:800 38px/1 var(--num);border-left:1px solid var(--rule)}
+.ansbox i:first-child{border:0}
+.ansbox.empty i:last-child{background:var(--note)}
 .ansbox.shake,.choice.shake{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .answer.over .keypad,.answer.over .checkrow{display:none}
-.ansbox.good{background:#dcfce7;border-color:var(--green);color:var(--greend)}
-.ansbox.bad{background:#fff0f3;border-color:var(--red);color:var(--redd);text-decoration:line-through;text-decoration-thickness:3px}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:360px;margin:0 auto;direction:ltr}
-.key{border:none;height:58px;border-radius:16px;background:#fff;font-size:26px;font-weight:800;box-shadow:0 5px 0 rgba(45,34,80,.15);transition:transform .06s}
-.key:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(45,34,80,.15)}
-.key.del{background:#ffe1e6;color:var(--redd)}
-.key.ok{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greend)}
+.ansbox.good{background:var(--greenl);border-color:var(--green);color:var(--green)}
+.ansbox.bad{border-color:var(--pen);color:var(--pen);background:linear-gradient(to top right,var(--redl) calc(50% - 2px),var(--pen) calc(50% - 1px),var(--pen) calc(50% + 1px),var(--redl) calc(50% + 2px))}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);max-width:360px;margin:0 auto;direction:ltr;gap:8px}
+.key{border:2px solid var(--ink);height:56px;border-radius:8px;background:var(--paper);font:800 27px/1 var(--num);display:grid;place-items:center}
+.key .ico{width:30px;height:30px}
+.key.ok{background:var(--green);border-color:var(--green);color:#fff}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto}
 .choices.c3{grid-template-columns:repeat(3,1fr)}
 .choices.c1{grid-template-columns:1fr}
-.choice{border:3px solid #e6e0ff;background:#fff;border-radius:18px;min-height:62px;padding:10px;font-size:20px;font-weight:800;box-shadow:0 5px 0 #d8d0fb;transition:transform .06s}
-.choice:active{transform:translateY(4px);box-shadow:0 1px 0 #d8d0fb}
-.choice.big{font-size:34px}
-.choice.wrong{background:#ffe1e6;border-color:var(--red);color:var(--redd);box-shadow:0 5px 0 #ffc2cc;opacity:.75}
-.choice.right{background:#dcfce7;border-color:var(--green);color:var(--greend);box-shadow:0 5px 0 #a7f3c0}
+.choice{border:2px solid var(--ink);background:var(--paper);border-radius:8px;min-height:64px;padding:10px;font-size:21px;font-weight:700}
+.choice.big{font:800 34px/1.1 var(--num)}
+.choice.wrong{background:var(--redl);border-color:var(--pen);color:var(--pen);text-decoration:line-through;text-decoration-thickness:2px}
+.choice.right{background:var(--green);border-color:var(--green);color:#fff}
 .checkrow{display:flex;justify-content:center}
 .checkrow .btn{max-width:320px;font-size:20px}
 
-.feedback{margin-top:14px;border-radius:22px;padding:14px 16px;animation:pop .3s;font-size:17px;line-height:1.55}
-.feedback.good{background:#dcfce7;border:3px solid var(--green)}
-.feedback.bad{background:#fff0f3;border:3px solid var(--red)}
-.feedback .ft{font-size:22px;font-weight:900;margin-bottom:4px}
+.feedback{margin-top:14px;padding:14px 16px 16px;animation:pop .25s;font-size:18px;line-height:1.55}
+.feedback.good{background:var(--greenl)}
+.feedback.bad{background:var(--redl)}
+.feedback .ft{font:400 32px/1.2 var(--hand);color:var(--pen);margin-bottom:4px}
+.feedback.good .ft{color:var(--green)}
 .feedback .btn{margin-top:10px;width:100%}
 .hidden{display:none!important}
-.plus{position:fixed;z-index:60;font-weight:900;font-size:30px;color:var(--yellowd);pointer-events:none;animation:rise 1s forwards;text-shadow:0 2px 0 #fff}
+.plus{position:fixed;direction:ltr;z-index:60;font:800 30px/1 var(--num);pointer-events:none;animation:rise 1s forwards}
 @keyframes rise{to{transform:translateY(-70px);opacity:0}}
 
-/* end */
-.endcard{background:#fff;border-radius:28px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 rgba(45,34,80,.1)}
-.endcard .owl-wrap{width:120px;height:130px;margin:0 auto}
-.bigstars{font-size:58px;letter-spacing:6px;margin:6px 0}
-.bigstars span{display:inline-block;animation:starpop .5s backwards}
-.bigstars span:nth-child(2){animation-delay:.25s}.bigstars span:nth-child(3){animation-delay:.5s}
-@keyframes starpop{from{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}}
-.endcard h2{margin:6px 0;font-size:28px;font-weight:900}
-.endcard p{margin:6px 0;font-size:17px;color:var(--ink2)}
-.newsticker{margin:12px auto;background:linear-gradient(135deg,#fff3c4,#ffd9ec);border-radius:20px;padding:12px;font-weight:800}
-.newsticker .em{font-size:64px;display:block;animation:starpop .7s .6s backwards}
+/* end: the marked test comes back */
+.endcard{text-align:center;padding:12px 0}
+.marked{display:flex;justify-content:center;align-items:center;gap:26px}
+.endcard .owl-wrap{width:124px;height:134px}
+.grade{position:relative;color:var(--pen);font:400 58px/1 var(--hand);direction:ltr;padding:34px 30px;transform:rotate(-7deg)}
+.grade svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;overflow:visible}
+.grade path{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .8s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+.bigstars{font-size:46px;margin:14px 0 8px;display:flex;justify-content:center;gap:8px}
+.endcard h2{margin:6px 0;font:800 26px/1.25 var(--display)}
+.endcard p{margin:6px 0;font-size:19px;color:var(--ink2)}
+.newsticker{margin:18px auto;background:var(--note);padding:14px;font-weight:700;font-size:18px}
+.newsticker .em{font-size:64px;line-height:1.3;display:block}
 
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:12px}
-.sgrid div{background:#fff;border-radius:18px;aspect-ratio:1;display:grid;place-items:center;font-size:44px;box-shadow:0 4px 0 rgba(45,34,80,.1)}
-.sgrid div.lock{font-size:26px;opacity:.35;background:rgba(255,255,255,.6)}
-h2.ttl{font-size:26px;font-weight:900;margin:4px 0}
+/* sticker album */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px;margin-top:12px}
+.sgrid div{aspect-ratio:1;display:grid;place-items:center;font-size:50px;line-height:1}
+.sgrid div:not(.lock){filter:drop-shadow(0 0 1px #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 1px 2px rgba(27,40,86,.45));transform:rotate(-4deg)}
+.sgrid div:nth-child(3n){rotate:9deg}
+.sgrid div.lock{rotate:none;border:2px dashed var(--rule);background:var(--paper);font:800 22px/1 var(--num);color:var(--ink2)}
 
-.modal{position:fixed;inset:0;background:rgba(45,34,80,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px}
-.mbox{background:#fff;border-radius:24px;padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;animation:pop .25s}
-.mbox h3{margin:0 0 8px;font-size:22px}
-.mbox p{margin:6px 0;color:var(--ink2);font-size:15px;line-height:1.5}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.tabs label{display:grid;place-items:center;height:48px;border-radius:14px;background:var(--soft);font-weight:800;font-size:20px;border:3px solid transparent;cursor:pointer;user-select:none}
-.tabs input{display:none}
-.tabs label.on{background:var(--purple);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(27,40,86,.6);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:10px;padding:22px;max-width:440px;width:100%;max-height:90vh;overflow:auto;animation:pop .2s}
+.mbox h3{margin:0 0 8px;font:800 24px/1.2 var(--display)}
+.mbox p{margin:6px 0;font-size:17px;line-height:1.5}
 
 /* settings */
-.resetcard{margin-top:18px;text-align:center}
-.btn.danger{background:#fff;color:#c0264b;box-shadow:0 4px 0 rgba(192,38,75,.25);border:2px solid #f3b6c6;width:100%}
+.resetcard .btn{width:100%}
+.btn.danger,.rov .btn.yes{color:var(--pen);border-color:var(--pen)}
 .rov{z-index:90;text-align:center}
-.rov .mbox{text-align:center}
 .rov .rowl{width:96px;margin:0 auto 6px}
 .rov .rowl svg{width:100%;display:block}
 .rov .brow{stroke:#2d2250;stroke-width:4.5;stroke-linecap:round;fill:none}
@@ -264,80 +285,77 @@ h2.ttl{font-size:26px;font-weight:900;margin:4px 0}
 @keyframes teardrop{0%{transform:translateY(-6px);opacity:0}20%{opacity:1;transform:translateY(0)}75%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 .rov .rbtns{display:flex;gap:10px;margin-top:14px}
 .rov .rbtns .btn{flex:1}
-.rov .btn.no{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greend)}
-.rov .btn.yes{background:#fff;color:#c0264b;box-shadow:0 4px 0 rgba(192,38,75,.25);border:2px solid #f3b6c6}
-.setcard{background:#fff;border-radius:20px;padding:14px 16px;margin-top:12px;box-shadow:0 4px 0 rgba(45,34,80,.08)}
-.setcard h3{margin:0 0 4px;font-size:19px;font-weight:900}
-.setcard p{margin:0 0 10px;color:var(--ink2);font-size:14px;line-height:1.45}
+.rov .btn.no{background:var(--green);border-color:var(--green);color:#fff}
+.setcard{border-top:2px solid var(--ink);padding:14px 0 22px}
+.setcard h3{margin:0 0 4px;font:800 21px/1.2 var(--display)}
+.setcard p{margin:0 0 10px;color:var(--ink2);font-size:16px;line-height:1.45}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg button{border:3px solid #e6e0ff;background:var(--soft);border-radius:16px;padding:10px 8px;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.seg button small{font-weight:500;font-size:12.5px;color:var(--ink2);line-height:1.3}
-.seg button.on{border-color:var(--purple);background:#ece4ff;box-shadow:0 0 0 3px rgba(124,77,255,.25)}
-.setsub{font-weight:800;font-size:15px;margin:12px 0 6px}
-.npills{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px}
-.npills button{height:46px;border:3px solid #e6e0ff;background:var(--soft);border-radius:14px;font-size:18px;font-weight:900;color:var(--ink2);padding:0;transition:transform .08s}
-.npills button:active{transform:translateY(2px)}
-.npills button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purpled)}
-.npills.hard button.on{background:linear-gradient(135deg,#ff8a00,#ff4fa3);border-color:transparent;box-shadow:0 4px 0 #c2366f}
-.npills button.none{font-size:14px}
-.preview{margin-top:16px;background:var(--soft);border-radius:16px;padding:12px 10px 10px}
-.pstrip{display:flex;gap:3px;align-items:center;justify-content:center;direction:rtl}
-.pstrip i{flex:1 1 0;max-width:20px;aspect-ratio:1;border-radius:50%;background:#b9a3ff}
-.pstrip i.h{background:linear-gradient(135deg,#ff8a00,#ff4fa3)}
-.pstrip i.pop{animation:dotpop .35s}
-.pstrip b{font-size:16px;margin-right:2px}
-@keyframes dotpop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
-.pcap{text-align:center;margin-top:8px;font-weight:800;font-size:14px;color:var(--ink2)}
-.pcap .hh{color:#e8590c}
+.seg button{border:2px solid var(--rule);background:var(--paper);border-radius:8px;padding:10px 8px;font-weight:700;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.seg button small{font-weight:500;font-size:15px;color:var(--ink2);line-height:1.3}
+.seg button.on{border-color:var(--ink);background:var(--note)}
+.setsub{font-weight:700;font-size:17px;margin:14px 0 6px}
+.npills{display:grid;grid-template-columns:repeat(var(--cols),1fr);border:2px solid var(--ink)}
+.npills button{height:46px;border:0;border-inline-start:1px solid var(--rule);background:var(--paper);font:800 19px/1 var(--num);padding:0}
+.npills button:first-child{border:0}
+.npills button.on{background:var(--ink);color:#fff}
+.npills.hard button.on{background:var(--pen)}
+.npills button.none{font-size:16px}
+.preview{margin-top:16px}
+.pstrip{display:flex;border:1.5px solid var(--ink);direction:rtl}
+.pstrip i{flex:1 1 0;height:18px;background:var(--bluel);border-inline-start:1px solid #fff}
+.pstrip i.h{background:var(--pen)}
+.pstrip i.pop{animation:dotpop .3s}
+@keyframes dotpop{0%{opacity:0}100%{opacity:1}}
+.pcap{margin-top:8px;font-weight:600;font-size:16px;color:var(--ink2)}
+.pcap .hh{color:var(--pen)}
 
 /* store & wardrobe */
-.btn:disabled{opacity:.6;cursor:default}
-.btn.store{background:linear-gradient(90deg,#22c55e,#00b8d4);color:#fff;box-shadow:0 5px 0 #0e8a7a}
-.btn.ward{background:linear-gradient(90deg,#7c4dff,#ff4fa3);color:#fff;box-shadow:0 5px 0 #5a2fd6}
-.topbar .ttl{flex:1}
-.stop{display:flex;justify-content:center;padding:28px 0 8px;margin:4px 0 0}
+.stop{display:flex;justify-content:center;padding:24px 0 0}
 .stop .owl-wrap{width:120px;height:130px;cursor:pointer}
-.stop.sticky{position:sticky;top:6px;z-index:3;background:rgba(255,255,255,.82);border-radius:24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 0 rgba(45,34,80,.08)}
-.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
-.scard{background:#fff;border-radius:22px;padding:12px;text-align:center;box-shadow:0 6px 0 rgba(45,34,80,.1);display:flex;flex-direction:column;align-items:center;gap:6px}
-.shead{font-weight:800;font-size:17px;align-self:stretch;text-align:right}
-.sowl{width:96px;height:104px;margin-top:20px}
-.sname{font-weight:800;font-size:18px}
-.sprog{display:flex;gap:5px;direction:rtl}
-.sprog i{width:10px;height:10px;border-radius:50%;background:#e6e0ff}
-.sprog i.on{background:var(--purple)}
-.scard .btn{width:100%;flex:0 0 auto;margin-top:auto}
-.sdone{font-weight:700;color:var(--ink2);padding:24px 0;font-size:16px;line-height:1.5}
+.stop.sticky{position:sticky;top:0;z-index:3;background:var(--bluel);box-shadow:0 0 0 100vmax var(--bluel);clip-path:inset(0 -100vmax)}
+.stop.sticky .owl-wrap{margin-bottom:-3px}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px;margin-top:12px}
+.scard{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.shead{font:800 19px/1.3 var(--display);align-self:stretch;text-align:right;border-bottom:2px solid var(--ink)}
+.sowl{width:96px;height:104px;margin-top:26px}
+.sname{font-weight:700;font-size:18px;line-height:1.2;margin-top:4px}
+.sprog{display:flex;gap:3px;direction:rtl;margin-bottom:4px}
+.sprog i{width:12px;height:12px;border:1.5px solid var(--rule);background:var(--paper)}
+.sprog i.on{background:var(--ink);border-color:var(--ink)}
+.scard .btn{width:100%;flex:0 0 auto;margin-top:auto;padding:10px 6px;font-size:17px;line-height:1.25}
+.scard .btn small{display:block;font-size:15px;font-weight:600}
+.sdone{font-weight:600;color:var(--ink2);padding:30px 0;font-size:18px;line-height:1.5}
 .sdone b{font-size:46px;display:block}
-.wsec{background:#fff;border-radius:20px;padding:10px 12px 12px;margin-top:12px;box-shadow:0 4px 0 rgba(45,34,80,.08)}
-.wtitle{font-weight:800;font-size:17px;margin-bottom:8px}
-.wrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.wtile{border:3px solid #e6e0ff;background:var(--soft);border-radius:16px;height:96px;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:28px}
-.wtile svg{width:100%;height:56px;overflow:visible}
-.wtile small{font-size:11px;font-weight:700;line-height:1.15}
-.wtile.on{border-color:var(--purple);background:#ece4ff;box-shadow:0 0 0 3px rgba(124,77,255,.25)}
-.wtile.lock{opacity:.4;background:#f3f3f3;font-size:22px}
+.wsec{margin-top:20px}
+.wtitle{font:800 20px/1.3 var(--display);margin-bottom:8px}
+.wrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.wtile{border:2px solid var(--rule);background:var(--paper);border-radius:8px;height:98px;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.wtile svg:not(.ico){width:100%;height:56px;overflow:visible}
+.wtile small{font-size:14px;font-weight:600;line-height:1.15}
+.wtile.on{border-color:var(--ink);background:var(--note)}
+.wtile.lock{border-style:dashed;color:var(--ink2)}
 
 @media (min-width:700px){
   .app{padding-top:22px}
-  .qcard{padding:22px}
+  .cover{margin-top:-22px;padding-top:34px;gap:24px}
+  .cover .owl-wrap{width:150px;height:163px}
+  .label dl{gap:0 24px}.label dl div{flex:1 1 0}
+  .topics{grid-template-columns:1fr 1fr;column-gap:28px}
   .owl-mini{width:70px;height:76px}
 }
 @media (max-width:380px){
   .key{height:52px}
-  .choice{font-size:18px}
+  .choice{font-size:19px}
+  .cover .owl-wrap{width:88px;height:96px}
+  .tcard .tx{padding:8px 10px}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="splash" hidden>
   <video id="splashVid" poster="video/poster.jpg" playsinline preload="none"></video>
   <button id="splashSkip" class="splash-skip">סגור ✕</button>
-</div>
-<div class="bg-deco" aria-hidden="true">
-  <span style="top:6%;left:6%">➕</span><span style="top:20%;right:4%;animation-delay:-2s">⭐</span>
-  <span style="top:46%;left:3%;animation-delay:-4s">📐</span><span style="top:70%;right:7%;animation-delay:-1s">✖️</span>
-  <span style="top:88%;left:12%;animation-delay:-6s">🔢</span><span style="top:60%;left:48%;animation-delay:-3s">➗</span>
 </div>
 <canvas id="confetti"></canvas>
 <main class="app">
@@ -356,7 +374,7 @@ h2.ttl{font-size:26px;font-weight:900;margin:4px 0}
       <div class="prompt" id="prompt"></div>
       <div class="visual" id="visual"></div>
       <div class="hints" id="hints"></div>
-      <button class="hintbtn" id="hintBtn">💡 עזרה</button>
+      <button class="hintbtn" id="hintBtn"></button>
     </div>
     <div class="answer" id="answerArea"></div>
     <div class="feedback hidden" id="feedback"></div>
@@ -367,7 +385,7 @@ h2.ttl{font-size:26px;font-weight:900;margin:4px 0}
   <section id="wardrobe" class="screen"></section>
   <section id="settings" class="screen"></section>
 </main>
-<div class="audioctl"><button id="soundBtn" aria-label="צליל"></button><span class="musicgrp"><button id="prevBtn" class="skip" aria-label="שיר קודם"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 5l-8 7 8 7zM12 5l-8 7 8 7z"/><rect x="2" y="5" width="2.5" height="14" rx=".6"/></svg></button><button id="musicBtn" aria-label="מוזיקה">🎵</button><button id="nextBtn" class="skip" aria-label="שיר הבא"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/><rect x="19.5" y="5" width="2.5" height="14" rx=".6"/></svg></button></span></div>
+<div class="audioctl"><button id="soundBtn" aria-label="צליל"></button><span class="musicgrp"><button id="prevBtn" class="skip" aria-label="שיר קודם"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 5l-8 7 8 7zM12 5l-8 7 8 7z"/><rect x="2" y="5" width="2.5" height="14" rx=".6"/></svg></button><button id="musicBtn" aria-label="מוזיקה"></button><button id="nextBtn" class="skip" aria-label="שיר הבא"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/><rect x="19.5" y="5" width="2.5" height="14" rx=".6"/></svg></button></span></div>
 <div id="modal" class="modal hidden"><div class="mbox" id="mbox"></div></div>
 
 <script>
@@ -381,6 +399,32 @@ const $=id=>document.getElementById(id);
 const digits=n=>[Math.floor(n/100)%10,Math.floor(n/10)%10,n%10];
 
 const COIN='<svg class="coin-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2cc4a" stroke="#c9a227" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9a227" stroke-width="1.6"/><path d="M8.5 8.5 Q12 6.5 15 8" stroke="#fff6c2" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+const ico=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={
+  shop:ico('<path d="M4 9.5V20h16V9.5M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-6h4v6"/>'),
+  hanger:ico('<path d="M9.5 6.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8L2.8 17c-.9.7-.5 2 .7 2h17c1.2 0 1.6-1.3.7-2L12 10.5"/>'),
+  album:ico('<path d="M5 3h14v18H5zM8.5 3v18"/><path d="M14 8.2l1 2 2.200.3-1.600 1.500.4 2.200-2-1-2 1 .4-2.200-1.600-1.500 2.200-.3z" stroke-width="1.4"/>'),
+  gear:ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>'),
+  bulb:ico('<path d="M9 17.500c0-2.500-3-3.700-3-7.500a6 6 0 0 1 12 0c0 3.800-3 5-3 7.500zM10 21h4"/>'),
+  del:ico('<path d="M8 5h13v14H8l-6-7zM11.500 9.500l5 5M16.500 9.500l-5 5"/>'),
+  ok:ico('<path d="M4 13l5 5L20 6" stroke-width="3"/>'),
+  lock:ico('<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'),
+  none:ico('<circle cx="12" cy="12" r="8.500"/><path d="M6 18L18 6"/>'),
+  sound:ico('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
+  mute:ico('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'),
+  music:ico('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')};
+const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z"/></svg>';
+/* topic drawings, 48x48, navy ink with one coloured pencil each */
+const tic=d=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1b2856" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const TIC={
+  pv:tic('<path d="M4 12h22v22H4z" fill="#a9c5f5"/><path d="M11.300 12v22M18.600 12v22M4 19.300h22M4 26.600h22" stroke-width="1.500"/><path d="M31 12h5v22h-5z" fill="#ffd166"/><path d="M31 19.300h5M31 26.600h5" stroke-width="1.500"/><path d="M40.500 29h5v5h-5z" fill="#7bd3a0"/>'),
+  seq:tic('<path d="M3 34h42M8 30v8M19 30v8M30 30v8M41 30v8"/><path d="M41 25c-1-12-10-12-11 0M30 25c-1-12-10-12-11 0M19 25c-1-12-10-12-11 0" stroke="#d2302c"/>'),
+  add:tic('<path d="M34 7v14M27 14h14M7 14h12" stroke="#1f7f55" stroke-width="4"/><path d="M6 30h36M6 38h36" /><path d="M6 30h36v8H6z" fill="#d9f0e2" stroke="none"/><path d="M6 30h36M6 38h36"/>'),
+  mul:tic([0,1,2].map(y=>[0,1,2,3].map(x=>`<circle cx="${7.500+x*11}" cy="${13+y*11}" r="4" fill="${y===1?'#ffcb2e':'#fff'}"/>`).join('')).join('')),
+  divis:tic('<path d="M4 12h20v24H4z" fill="#fff"/><path d="M24 12h20v24H24z" fill="#f2a29d"/><path d="M11 20.500l4-2.500v12M38.500 18h-6.500l-.6 5.500c4-1.800 7.600 0 7.600 3.200 0 3.600-4.600 4.600-7.800 2.300"/>'),
+  word:tic('<path d="M8 5h32v38H8z" fill="#fff"/><path d="M34 13H20M34 21H14M34 29H24"/><path d="M13 27h8v9h-8z" fill="#ffcb2e"/>'),
+  ang:tic('<path d="M22 38A14 14 0 0 0 17.500 27.700L8 38z" fill="#a9c5f5"/><path d="M34 9L8 38h34"/>'),
+  mix:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h28v38H10z"/><path d="M32 14H22M32 24H22M32 34H22"/><path d="M14.500 14l1.500 1.500 2.500-3M14.500 24l1.500 1.500 2.500-3" stroke="#ffcb2e"/></svg>'};
 const STORE_KEY='mathQuest3_v1';
 function loadData(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){return{}}}
 let DATA=Object.assign({best:{},coins:0,stickers:[],tables:[1,2,3,4,5,6,7,8,9,10],sound:true,music:false,recent:{},owned:[],outfit:{}},loadData());
@@ -445,7 +489,7 @@ function genPV(sub){
       <div class="bgroup">${'<div class="hund"></div>'.repeat(h)}</div>
       ${t?`<div class="bgroup">${'<div class="ten"></div>'.repeat(t)}</div>`:''}
       <div class="units">${'<div class="unit"></div>'.repeat(u)}</div></div>
-      <div class="vnote">🟪 ריבוע = 100 &nbsp; 🟨 מקל = 10 &nbsp; 🟩 קובייה = 1</div></div>`;
+      <div class="vnote"><i class="sw h"></i> ריבוע = 100 &nbsp; <i class="sw t"></i> מקל = 10 &nbsp; <i class="sw u"></i> קובייה = 1</div></div>`;
     return numQ({key:'pb'+ans,prompt:'איזה מספר מוצג בקוביות?',visual:vis,answer:ans,
       hints:['נספור כל סוג בנפרד: כמה ריבועים? כמה מקלות? כמה קוביות קטנות?',
         'כל ריבוע גדול שווה 100, כל מקל שווה 10 וכל קובייה קטנה שווה 1.',
@@ -465,7 +509,7 @@ function genPV(sub){
       choices:['<','>','='].map(s=>({label:eq(s==='<'?'&lt;':s==='>'?'&gt;':'='),value:s,big:true})),answer:ans,
       hints:['נשווה קודם את ספרות המאות – למי שיש יותר מאות, הוא הגדול.',
         'אם המאות שוות – נשווה את העשרות. אם גם הן שוות – את היחידות.',
-        'הצד הפתוח של הסימן (הפה של התנין 🐊) תמיד פונה אל המספר הגדול.'],
+        'הצד הפתוח של הסימן (הפה של התנין) תמיד פונה אל המספר הגדול.'],
       explain:`${eq(a+' '+(ans==='<'?'&lt;':ans==='>'?'&gt;':'=')+' '+b)}`+(ans==='='?' – המספרים שווים.':` – המספר ${Math.max(a,b)} גדול יותר.`)});
   }
   if(sub==='compareExp'){
@@ -482,7 +526,7 @@ function genPV(sub){
       choices:['<','>','='].map(s=>({label:eq(s==='<'?'&lt;':s==='>'?'&gt;':'='),value:s,big:true})),answer:ans,
       hints:['נהפוך קודם את התרגיל למספר רגיל: מי המאות, מי העשרות ומי היחידות?',
         'שימו לב: הסדר בתרגיל מבולבל, ואם חסר מקום – כותבים בו 0!',
-        'הצד הפתוח של הסימן (הפה של התנין 🐊) תמיד פונה אל המספר הגדול.'],
+        'הצד הפתוח של הסימן (הפה של התנין) תמיד פונה אל המספר הגדול.'],
       explain:`${eq(ord.join(' + ')+' = '+val)}, לכן ${eq(L+' '+sym+' '+Rt)}`});
   }
   if(sub==='plusminus'||sub==='plusminusH'){const hard=sub==='plusminusH';
@@ -514,7 +558,7 @@ function genPV(sub){
     else ans=+srt.join('');
     const h=[big?'כדי לקבל מספר גדול – נשים את הספרה הגדולה ביותר במקום המאות.':'כדי לקבל מספר קטן – נשים את הספרה הקטנה ביותר במקום המאות.',
       'אחר כך נבחר את הספרה המתאימה למקום העשרות, ואת מה שנשאר – ליחידות.'];
-    h.push(withZero?'שימו לב: מספר תלת-ספרתי לא יכול להתחיל ב-0! 😉':'משתמשים בכל ספרה פעם אחת בדיוק.');
+    h.push(withZero?'שימו לב: מספר תלת-ספרתי לא יכול להתחיל ב-0!':'משתמשים בכל ספרה פעם אחת בדיוק.');
     return numQ({key:'pbd'+(big?'B':'S')+shuffle(ds).sort().join(''),prompt:`מהו המספר התלת-ספרתי <span class="hl">${big?'הגדול':'הקטן'} ביותר</span> שאפשר לבנות מהספרות האלה (כל ספרה פעם אחת)?`,
       visual:`<div class="digit-tiles">${shuffle(ds).map(x=>`<b>${x}</b>`).join('')}</div>`,answer:ans,hints:h,
       explain:`המספר ה${big?'גדול':'קטן'} ביותר הוא <b>${ans}</b>.`});
@@ -622,7 +666,7 @@ function genSeq(sub){
     const shown=s.map((v,i)=>i).filter(i=>i!==idx);
     const a=shown.find(i=>i+1!==idx&&i+1<6&&i!==idx);const pa=s[a],pb=s[a+1];
     return numQ({key:'sq'+s.join(',')+'@'+idx,prompt:sub==='next'?'מה המספר הבא בסדרה?':sub==='first'?'איזה מספר נמצא <span class="hl">בתחילת</span> הסדרה?':'איזה מספר חסר בסדרה?',visual:seqHTML(s,mark),answer:s[idx],
-      hints:['נבדוק: בכמה משתנה כל מספר לעומת המספר שלפניו? (הסדרה מתחילה מימין ⬅)',
+      hints:['נבדוק: בכמה משתנה כל מספר לעומת המספר שלפניו? (הסדרה מתחילה מימין ←)',
         `נחשב את ההפרש בין שני מספרים שכנים, למשל ${pa} ו-${pb}.`,
         sub==='first'?`זהירות: חסר המספר הראשון! הולכים אחורה – עושים את ההפך מהכלל על ${s[1]} (${up?'מחסירים':'מוסיפים'} ${step}).`
           :`הסדרה ${up?'עולה':'יורדת'}. נפעיל את אותו הכלל על המספר שלפני סימן השאלה.`],
@@ -635,14 +679,14 @@ function genSeq(sub){
     const ch=shuffle([...opts.entries()].slice(0,4)).map(([k,o])=>({label:`כל פעם ${o.u?'מוסיפים':'מחסירים'} ${o.st}`,value:k}));
     if(!ch.find(c=>c.value===(up?'+':'-')+step))ch[0]={label:rule,value:(up?'+':'-')+step};
     return choiceQ({key:'sr'+s.join(','),prompt:'מה <span class="hl">הכלל</span> של הסדרה?',visual:seqHTML(s),choices:shuffle(ch),answer:(up?'+':'-')+step,
-      hints:['נבדוק קודם: המספרים גדלים או קטנים? (מתחילים מימין ⬅)',`נחשב את ההפרש בין ${s[0]} ל-${s[1]}.`,'נבדוק שהכלל עובד גם על הזוג הבא – כלל של סדרה תמיד קבוע!'],
+      hints:['נבדוק קודם: המספרים גדלים או קטנים? (מתחילים מימין ←)',`נחשב את ההפרש בין ${s[0]} ל-${s[1]}.`,'נבדוק שהכלל עובד גם על הזוג הבא – כלל של סדרה תמיד קבוע!'],
       explain:`הכלל: <b>${rule}</b>.`});
   }
   if(sub==='twoAhead'){
     const mark={4:'blank',5:'target'};
-    return numQ({key:'s2'+s.join(','),prompt:'איזה מספר יופיע במשבצת <span class="hl">הסגולה</span>?',visual:seqHTML(s,mark),answer:s[5],
-      hints:['קודם נמצא את הכלל: בכמה משתנה כל מספר?','יש משבצת ריקה לפני הסגולה – צריך למלא קודם אותה!',`נפעיל את הכלל פעמיים, החל מ-${s[3]}.`],
-      explain:`הכלל: ${rule}. ${s[3]} ⬅ ${s[4]} ⬅ <b>${s[5]}</b>.`});
+    return numQ({key:'s2'+s.join(','),prompt:'איזה מספר יופיע במשבצת <span class="hl">הכחולה</span>?',visual:seqHTML(s,mark),answer:s[5],
+      hints:['קודם נמצא את הכלל: בכמה משתנה כל מספר?','יש משבצת ריקה לפני הכחולה – צריך למלא קודם אותה!',`נפעיל את הכלל פעמיים, החל מ-${s[3]}.`],
+      explain:`הכלל: ${rule}. ${s[3]} ← ${s[4]} ← <b>${s[5]}</b>.`});
   }
 }
 
@@ -666,14 +710,14 @@ function genAdd(sub){
       explain:`${a} − ${bt} = ${a-bt}, &nbsp; ${a-bt} − ${bu} = <b>${a-b}</b>`});}
   if(sub==='add3'){const[a,b]=noRegAdd();
     return numQ({key:'a3+'+a+'+'+b,prompt:'פתרו את התרגיל:',visual:`<div class="bignum">${a} + ${b} = <span class="slot">?</span></div>`,answer:a+b,
-      hints:['נחבר כל מקום בנפרד: מאות עם מאות, עשרות עם עשרות, יחידות עם יחידות.','בתרגיל הזה אין המרה – כל עמודה יוצאת פחות מ-10 😉',
+      hints:['נחבר כל מקום בנפרד: מאות עם מאות, עשרות עם עשרות, יחידות עם יחידות.','בתרגיל הזה אין המרה – כל עמודה יוצאת פחות מ-10',
         'נכתוב את התרגיל במאונך, כך שהמקומות יעמדו זה מתחת לזה:<br>'+vertHTML(a,b,'+')],
-      explain:`מאות: ${digits(a)[0]}+${digits(b)[0]}, עשרות: ${digits(a)[1]}+${digits(b)[1]}, יחידות: ${digits(a)[2]}+${digits(b)[2]} ⬅ <b>${a+b}</b>`});}
+      explain:`מאות: ${digits(a)[0]}+${digits(b)[0]}, עשרות: ${digits(a)[1]}+${digits(b)[1]}, יחידות: ${digits(a)[2]}+${digits(b)[2]} ← <b>${a+b}</b>`});}
   if(sub==='sub3'){const[a,b]=noRegSub();
     return numQ({key:'a3-'+a+'-'+b,prompt:'פתרו את התרגיל:',visual:`<div class="bignum">${a} − ${b} = <span class="slot">?</span></div>`,answer:a-b,
-      hints:['נחסר כל מקום בנפרד: מאות ממאות, עשרות מעשרות, יחידות מיחידות.','בתרגיל הזה אין צורך לפרוט – בכל עמודה הספרה העליונה גדולה מספיק 😉',
+      hints:['נחסר כל מקום בנפרד: מאות ממאות, עשרות מעשרות, יחידות מיחידות.','בתרגיל הזה אין צורך לפרוט – בכל עמודה הספרה העליונה גדולה מספיק',
         'נכתוב את התרגיל במאונך:<br>'+vertHTML(a,b,'−')],
-      explain:`מאות: ${digits(a)[0]}−${digits(b)[0]}, עשרות: ${digits(a)[1]}−${digits(b)[1]}, יחידות: ${digits(a)[2]}−${digits(b)[2]} ⬅ <b>${a-b}</b>`});}
+      explain:`מאות: ${digits(a)[0]}−${digits(b)[0]}, עשרות: ${digits(a)[1]}−${digits(b)[1]}, יחידות: ${digits(a)[2]}−${digits(b)[2]} ← <b>${a-b}</b>`});}
   if(sub==='missing'){let a,c;do{a=R(12,75);c=R(a+12,100)}while(a%10===0||(c%10)>=(a%10)&&Math.random()<.6);
     const nt=Math.ceil(a/10)*10;
     return numQ({key:'am'+a+'_'+c,prompt:'איזה מספר חסר?',visual:`<div class="bignum">${a} + <span class="slot">?</span> = ${c}</div>`,answer:c-a,
@@ -731,7 +775,7 @@ function genAdd(sub){
     if(ans===undefined){a=622;b=313;c=105;mid=935;ans=830}
     const txt=`${a} + ${b} − ${c}`;
     return numQ({key:'a3d'+txt,prompt:'פתרו את התרגיל:',visual:`<div class="bignum long">${txt} = <span class="slot">?</span></div>`,answer:ans,
-      hints:['פותרים לפי הסדר, משמאל לימין ➡️','שלב 1: נחבר את שני המספרים הראשונים.',`שלב 2: מהתוצאה נחסיר ${c}.`],
+      hints:['פותרים לפי הסדר, משמאל לימין →','שלב 1: נחבר את שני המספרים הראשונים.',`שלב 2: מהתוצאה נחסיר ${c}.`],
       explain:`${eq(a+' + '+b+' = '+mid)}, &nbsp; ${eq(mid+' − '+c+' = '+ans)}`});}
   if(sub==='cmpNoCalc'){/* 716 + 222 ? 717 + 212 – answer without computing */
     let L,Rr,lv,rv,why;const v=R(0,4);
@@ -748,7 +792,7 @@ function genAdd(sub){
     return choiceQ({key:'acn'+lt+'|'+rt,prompt:'<span class="hl">בלי לחשב</span>: איזה סימן מתאים במקום העיגול?',
       visual:`<div class="bignum long">${lt} <span class="slot">?</span> ${rt}</div>`,
       choices:['<','>','='].map(s=>({label:eq(s==='<'?'&lt;':s==='>'?'&gt;':'='),value:s,big:true})),answer:ans,
-      hints:['נשווה את המספרים בשני הצדדים: מה דומה? מה השתנה?','בחיבור – אם מספר גדל, גם התוצאה גדלה. בחיסור – אם מחסירים יותר, התוצאה קטנה.','הצד הפתוח של הסימן (הפה של התנין 🐊) פונה אל הצד הגדול.'],
+      hints:['נשווה את המספרים בשני הצדדים: מה דומה? מה השתנה?','בחיבור – אם מספר גדל, גם התוצאה גדלה. בחיסור – אם מחסירים יותר, התוצאה קטנה.','הצד הפתוח של הסימן (הפה של התנין) פונה אל הצד הגדול.'],
       explain:`${why} לכן ${eq(lt+' '+sym+' '+rt)} (${lv} ${sym} ${rv}).`});}
 }
 /* true if a op b needs no carrying / borrowing in any column */
@@ -775,12 +819,12 @@ function genMul(sub){
     return numQ({key:'mm'+a+'_'+c+left,prompt:'איזה מספר חסר?',visual:`<div class="bignum">${left?`<span class="slot">?</span> × ${a}`:`${a} × <span class="slot">?</span>`} = ${c}</div>`,answer:b,hints:divH,explain:`${eq(a+' × '+b+' = '+c)}, לכן המספר החסר הוא <b>${b}</b>.`});}
   if(sub==='array'){const r=R(2,6),k=R(2,8);
     return numQ({key:'ma'+r+'x'+k,prompt:'כמה עיגולים יש <span class="hl">בסך הכל</span>?',visual:`<div class="dots" style="grid-template-columns:repeat(${k},22px)">${'<i></i>'.repeat(r*k)}</div>`,answer:r*k,
-      hints:['כמה שורות יש? וכמה עיגולים יש בכל שורה?','נכתוב תרגיל כפל: מספר השורות × מספר העיגולים בשורה.','אפשר גם לחבר שורה אחרי שורה – אבל כפל יותר מהיר! ⚡'],
+      hints:['כמה שורות יש? וכמה עיגולים יש בכל שורה?','נכתוב תרגיל כפל: מספר השורות × מספר העיגולים בשורה.','אפשר גם לחבר שורה אחרי שורה – אבל כפל יותר מהיר!'],
       explain:`${r} שורות, ${k} עיגולים בכל שורה: ${eq(r+' × '+k+' = '+r*k)}`});}
   if(sub==='tf'){const truth=Math.random()<.45;let shown=c;
     if(!truth){const d=P([-a,a,-1,1,-2,2,10,-10]);shown=c+d;if(shown<=0||shown===c)shown=c+a;}
     return choiceQ({key:'mt'+a+'x'+b+'='+shown,prompt:'האם התרגיל נכון?',visual:`<div class="bignum">${a} × ${b} = ${shown}</div>`,
-      choices:[{label:'נכון ✅',value:'y'},{label:'לא נכון ❌',value:'n'}],answer:truth?'y':'n',hints:multHints(a,b),
+      choices:[{label:'נכון',value:'y'},{label:'לא נכון',value:'n'}],answer:truth?'y':'n',hints:multHints(a,b),
       explain:`${eq(a+' × '+b+' = '+c)}, לכן התרגיל ${truth?'<b>נכון</b>':'<b>לא נכון</b>'}.`});}
   if(sub==='which'){
     const opts=new Map([[a+'×'+b,1]]);let tries=0;
@@ -795,11 +839,11 @@ function genMul(sub){
     return numQ({key:'mc'+txt,prompt:'פתרו את התרגיל:',visual:`<div class="bignum long">${txt} = <span class="slot">?</span></div>`,answer:val,
       hints:['פותרים שלב אחר שלב: כופלים שני מספרים, ואת התוצאה כופלים במספר הבא.',
         'בתרגיל שיש בו רק כפל – מותר לשנות את הסדר ולכפול קודם את מה שנוח!',
-        has10?`חפשו את 2 ואת 5: ${eq('2 × 5 = 10')}, וכפל ב-10 זה קל! 😉`:e.nums.includes(1)?'כפל ב-1 לא משנה את המספר – אפשר לדלג עליו 😉':'כתבו מעל כל שלב את התוצאה שלו (קשת ⌒), והמשיכו ממנה.'],
+        has10?`חפשו את 2 ואת 5: ${eq('2 × 5 = 10')}, וכפל ב-10 זה קל!`:e.nums.includes(1)?'כפל ב-1 לא משנה את המספר – אפשר לדלג עליו':'כתבו מעל כל שלב את התוצאה שלו (קשת ⌒), והמשיכו ממנה.'],
       explain:steps.map(s=>eq(s)).join(', &nbsp;')});}
   if(sub==='chainMD'){const e=mdChain(P([2,2,3])),{val,steps}=evalSteps(e),txt=exprTxt(e);
     return numQ({key:'mcd'+txt,prompt:'פתרו את התרגיל:',visual:`<div class="bignum long">${txt} = <span class="slot">?</span></div>`,answer:val,
-      hints:['בתרגיל שיש בו רק כפל וחילוק – פותרים <b>לפי הסדר, משמאל לימין</b> ➡️',
+      hints:['בתרגיל שיש בו רק כפל וחילוק – פותרים <b>לפי הסדר, משמאל לימין</b> →',
         `נתחיל מ-${eq(e.nums[0]+' '+e.ops[0]+' '+e.nums[1])} – כמה זה?`,
         'את התוצאה ממשיכים לפעולה הבאה. כתבו אותה מעל התרגיל (קשת ⌒) כדי לא לשכוח.'],
       explain:steps.map(s=>eq(s)).join(', &nbsp;')});}
@@ -821,9 +865,9 @@ function genMul(sub){
     return choiceQ({key:'mx'+lt+'|'+rt,prompt:'איזה סימן מתאים במקום העיגול?',
       visual:`<div class="bignum long">${lt} <span class="slot">?</span> ${rt}</div>`,
       choices:['<','>','='].map(s=>({label:eq(s==='<'?'&lt;':s==='>'?'&gt;':'='),value:s,big:true})),answer:ans,
-      hints:['נחשב כל צד בנפרד – לפי הסדר, משמאל לימין ➡️',
-        'לפעמים אפשר לענות בלי לחשב: כפל ב-1 לא משנה את המספר, ובכפל מותר להחליף סדר! 😉',
-        'הצד הפתוח של הסימן (הפה של התנין 🐊) פונה אל הצד הגדול.'],
+      hints:['נחשב כל צד בנפרד – לפי הסדר, משמאל לימין →',
+        'לפעמים אפשר לענות בלי לחשב: כפל ב-1 לא משנה את המספר, ובכפל מותר להחליף סדר!',
+        'הצד הפתוח של הסימן (הפה של התנין) פונה אל הצד הגדול.'],
       explain:`${eq(lt+' = '+lv)}, &nbsp; ${eq(rt+' = '+rv)}, לכן ${eq(lt+' '+sym+' '+rt)}`});}
   if(sub==='family'){if(a===1)return genMul('family');const [x,y]=Math.random()<.5?[a,b]:[b,a],d=Math.random()<.5?x:y;
     return numQ({key:'mf'+c+'/'+d,prompt:'היעזרו בתרגיל הכפל ופתרו את תרגיל החילוק:',
@@ -880,12 +924,12 @@ const RULE={2:'מספר מתחלק ב-2 אם ספרת היחידות שלו זו
 const OK={2:[0,2,4,6,8],5:[0,5],10:[0]};
 const NOT={2:[1,3,5,7,9],5:[1,2,3,4,6,7,8,9],10:[1,2,3,4,5,6,7,8,9]};
 const withEnd=e=>R(1,99)*10+e;
-const LOOK='כדי לבדוק התחלקות ב-2, ב-5 או ב-10 מספיק להסתכל רק על ספרת היחידות! 👀';
+const LOOK='כדי לבדוק התחלקות ב-2, ב-5 או ב-10 מספיק להסתכל רק על ספרת היחידות!';
 function genDiv(sub){
   const k=P([2,5,10]);
   if(sub==='yn'){const yes=Math.random()<.5;const n=withEnd(P(yes?OK[k]:NOT[k]));
     return choiceQ({key:'vy'+n+'/'+k,prompt:`האם המספר מתחלק ב-<span class="hl">${k}</span> (בלי שארית)?`,visual:`<div class="bignum">${n}</div>`,
-      choices:[{label:'כן ✅',value:'y'},{label:'לא ❌',value:'n'}],answer:yes?'y':'n',hints:[LOOK,RULE[k],`מהי ספרת היחידות של ${n}? האם היא מתאימה לכלל?`],
+      choices:[{label:'כן',value:'y'},{label:'לא',value:'n'}],answer:yes?'y':'n',hints:[LOOK,RULE[k],`מהי ספרת היחידות של ${n}? האם היא מתאימה לכלל?`],
       explain:`ספרת היחידות של ${n} היא ${n%10}. ${RULE[k]} לכן התשובה: <b>${yes?'כן':'לא'}</b>.`});}
   if(sub==='which'||sub==='whichNot'){const not=sub==='whichNot';
     const right=withEnd(P(not?NOT[k]:OK[k]));const set=new Set([right]);while(set.size<4)set.add(withEnd(P(not?OK[k]:NOT[k])));
@@ -896,7 +940,7 @@ function genDiv(sub){
     set.add(withEnd(5));set.add(withEnd(P([2,4,6,8])));while(set.size<4)set.add(withEnd(P([1,3,7,9,5,2,4,6,8])));
     return choiceQ({key:'vb'+[...set].sort().join(','),prompt:'איזה מספר מתחלק <span class="hl">גם ב-2 וגם ב-5</span>?',
       choices:shuffle([...set]).map(n=>({label:String(n),value:String(n)})),answer:String(right),
-      hints:[LOOK,'ספרת היחידות צריכה להתאים לשני הכללים ביחד: גם זוגית, וגם 0 או 5.','איזו ספרה היא גם זוגית וגם מופיעה בכלל של 5? 🤔'],
+      hints:[LOOK,'ספרת היחידות צריכה להתאים לשני הכללים ביחד: גם זוגית, וגם 0 או 5.','איזו ספרה היא גם זוגית וגם מופיעה בכלל של 5?'],
       explain:`רק ספרת יחידות 0 מתאימה גם ל-2 וגם ל-5, לכן התשובה היא <b>${right}</b>.`});}
   if(sub==='digit'){const base=R(1,99);const good=P(OK[k]);const set=new Set([good]);while(set.size<4)set.add(P(NOT[k]));
     return choiceQ({key:'vd'+base+'/'+k+good,prompt:`איזו ספרה צריך לשים במקום סימן השאלה, כדי שהמספר <span class="hl">יתחלק ב-${k}</span>?`,
@@ -987,7 +1031,7 @@ const WP=[
  ()=>{const it=[[4,k=>`בחניה עומדות ${k} מכוניות. לכל מכונית יש 4 גלגלים. כמה גלגלים יש לכל המכוניות יחד?`],[2,k=>`בחצר עומדים ${k} זוגות אופניים. לכל אופניים יש 2 גלגלים. כמה גלגלים יש בסך הכל?`],[3,k=>`בגן יש ${k} תלת-אופנים. לכל תלת-אופן יש 3 גלגלים. כמה גלגלים יש לכולם יחד?`],[8,k=>`על הקיר יש ${k} עכבישים. לכל עכביש יש 8 רגליים. כמה רגליים יש לכל העכבישים יחד?`],[6,k=>`בגינה יש ${k} חיפושיות. לכל חיפושית יש 6 רגליים. כמה רגליים יש לכולן יחד?`]];
    const ok=it.filter(x=>tables().includes(x[0]));const [m,f]=P(ok.length?ok:it);const k=R(2,10);return{t:f(k),ans:m*k,h:'לכל אחד יש אותו מספר – אלה קבוצות שוות. איזו פעולה מתאימה לקבוצות שוות?',ex:`${k} × ${m} = ${m*k}`}},
  ()=>{const a=tab(2),b=R(2,10);return{t:`באולם יש ${b} שורות של כיסאות. בכל שורה יש ${a} כיסאות. כמה כיסאות יש באולם?`,ans:a*b,h:'כל השורות שוות – כמה שורות? כמה בכל שורה?',ex:`${b} × ${a} = ${a*b}`}},
- ()=>{const p=per();let a,b;do{a=R(2,6);b=tab(2)}while(a*b<10);const x=R(2,a*b-3);return{t:`${p.n} ${G(p,'קנה','קנתה')} ${a} חבילות בלונים. בכל חבילה יש ${b} בלונים. ${x} בלונים התפוצצו 🎈. כמה בלונים שלמים נשארו?`,ans:a*b-x,h:'יש כאן שני שלבים: קודם נחשב כמה בלונים היו בכלל, ואחר כך כמה נשארו.',ex:`${a} × ${b} = ${a*b}, &nbsp; ${a*b} − ${x} = ${a*b-x}`}},
+ ()=>{const p=per();let a,b;do{a=R(2,6);b=tab(2)}while(a*b<10);const x=R(2,a*b-3);return{t:`${p.n} ${G(p,'קנה','קנתה')} ${a} חבילות בלונים. בכל חבילה יש ${b} בלונים. ${x} בלונים התפוצצו. כמה בלונים שלמים נשארו?`,ans:a*b-x,h:'יש כאן שני שלבים: קודם נחשב כמה בלונים היו בכלל, ואחר כך כמה נשארו.',ex:`${a} × ${b} = ${a*b}, &nbsp; ${a*b} − ${x} = ${a*b-x}`}},
  ()=>{let a,b,c;do{a=R(15,48);b=R(5,a-5);c=R(5,30)}while(a-b+c>100);return{t:`באוטובוס היו ${a} נוסעים. בתחנה ירדו ${b} נוסעים ועלו ${c} נוסעים חדשים. כמה נוסעים יש עכשיו באוטובוס?`,ans:a-b+c,h:'שני שלבים: מה קורה למספר כשנוסעים יורדים? ומה קורה כשעולים?',ex:`${a} − ${b} = ${a-b}, &nbsp; ${a-b} + ${c} = ${a-b+c}`}},
  ()=>{const p=per(),a=tab(2),b=R(2,10);return{t:`בספר יש ${a*b} עמודים. ${p.n} ${G(p,'קורא','קוראת')} ${a} עמודים בכל יום. בכמה ימים ${G(p,'יסיים','תסיים')} ${p.n} את הספר?`,ans:b,h:'כל יום קוראים אותה כמות עמודים. כמה "קבוצות" כאלה יש בספר?',ex:`${a*b} : ${a} = ${b}`}},
  ()=>{const[p,q]=two();const k=P([2,3,4,5]),a=R(3,10);return{t:`ל${p.n} יש ${a} צדפים. ל${q.n} יש פי ${k} צדפים מאשר ל${p.n}. כמה צדפים יש ל${q.n}?`,ans:a*k,h:`"פי ${k}" אומר שהכמות של ${p.n} חוזרת ${k} פעמים.`,ex:`${a} × ${k} = ${a*k}`}},
@@ -1023,12 +1067,12 @@ function genWord(sub){
     const val=o=>o==='+'?w.a+w.b:o==='−'?w.a-w.b:o==='×'?w.a*w.b:w.a/w.b;
     return choiceQ({key:'wo'+w.t,prompt:`<span style="font-weight:500">${t}</span><br><b>איזה תרגיל מתאים לסיפור?</b>`,isWord:true,
       choices:shuffle([w.op,...ops]).map(o=>({label:eq(mk(o)),value:mk(o)})),answer:right,c3:true,
-      hints:['נקרא שוב לאט: מה קורה בסיפור? 🧐','מקבלים עוד ⬅ חיבור. נותנים / הולך לאיבוד ⬅ חיסור. קבוצות שוות ⬅ כפל. מחלקים שווה בשווה ⬅ חילוק.','אפשר לבדוק: האם התוצאה של התרגיל הגיונית בסיפור?'],
+      hints:['נקרא שוב לאט: מה קורה בסיפור?','מקבלים עוד ← חיבור. נותנים / הולך לאיבוד ← חיסור. קבוצות שוות ← כפל. מחלקים שווה בשווה ← חילוק.','אפשר לבדוק: האם התוצאה של התרגיל הגיונית בסיפור?'],
       explain:`התרגיל המתאים: ${eq(right+' = '+val(w.op))}`});}
   const w=(typeof sub==='string'?WPH[+sub.slice(1)]:WP[sub])();const t=w.t.replace(/(\d+)/g,'<span class="hl">$1</span>');
   return numQ({key:'w'+w.t,prompt:`<span style="font-weight:500">${t}</span>`,answer:w.ans,isWord:true,
-    hints:['נקרא שוב לאט: מה אנחנו יודעים? ומה שואלים? 🧐',w.h,'נכתוב תרגיל עם המספרים מהסיפור ונפתור אותו. אפשר גם לצייר! ✏️'],
-    explain:`התרגיל: ${eq(w.ex)} ⬅ התשובה: <b>${w.ans}</b>`});
+    hints:['נקרא שוב לאט: מה אנחנו יודעים? ומה שואלים?',w.h,'נכתוב תרגיל עם המספרים מהסיפור ונפתור אותו. אפשר גם לצייר!'],
+    explain:`התרגיל: ${eq(w.ex)} ← התשובה: <b>${w.ans}</b>`});
 }
 
 /* ---------- 7. angles ---------- */
@@ -1036,7 +1080,7 @@ const ANG={acute:'חדה',right:'ישרה',obtuse:'קהה',straight:'שטוחה'
 const ANGEX='זווית <b>ישרה</b> – בדיוק כמו פינת דף. זווית <b>חדה</b> – צרה יותר מפינת דף. זווית <b>קהה</b> – רחבה יותר מפינת דף.';
 const rad=d=>d*Math.PI/180;
 const pt=(L,d)=>[+(L*Math.cos(rad(d))).toFixed(1),+(-L*Math.sin(rad(d))).toFixed(1)];
-function angleSVG(deg,rot,L1,L2,color='#7c4dff',box=0){
+function angleSVG(deg,rot,L1,L2,color='#2b62c9',box=0){
   const p1=pt(L1,rot),p2=pt(L2,rot+deg),ar=24,a1=pt(ar,rot),a2=pt(ar,rot+deg),c=46;
   const q1=pt(c,rot),q3=pt(c,rot+90),q2=[q1[0]+q3[0],q1[1]+q3[1]];
   const xs=[0,p1[0],p2[0],q1[0],q2[0],q3[0]],ys=[0,p1[1],p2[1],q1[1],q2[1],q3[1]],pad=16;
@@ -1044,55 +1088,55 @@ function angleSVG(deg,rot,L1,L2,color='#7c4dff',box=0){
   return `<svg viewBox="${mx.toFixed(0)} ${my.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}">
    <polygon class="corner" points="0,0 ${q1} ${q2} ${q3}"/>
    <path d="M0 0 L${a1} A${ar} ${ar} 0 0 0 ${a2} Z" fill="${color}" fill-opacity=".22" stroke="${color}" stroke-width="2"/>
-   <line x1="0" y1="0" x2="${p1[0]}" y2="${p1[1]}" stroke="#2d2250" stroke-width="6" stroke-linecap="round"/>
-   <line x1="0" y1="0" x2="${p2[0]}" y2="${p2[1]}" stroke="#2d2250" stroke-width="6" stroke-linecap="round"/>
+   <line x1="0" y1="0" x2="${p1[0]}" y2="${p1[1]}" stroke="#1b2856" stroke-width="6" stroke-linecap="round"/>
+   <line x1="0" y1="0" x2="${p2[0]}" y2="${p2[1]}" stroke="#1b2856" stroke-width="6" stroke-linecap="round"/>
    <circle r="6" fill="${color}"/></svg>`;
 }
-const cornerBtn='<button class="toolbtn" data-corner>📄 פינת דף לבדיקה</button>';
+const cornerBtn='<button class="toolbtn" data-corner>פינת דף לבדיקה</button>';
 const randAng=t=>t==='right'?90:t==='acute'?R(22,72):R(108,160);
 function genAng(sub){
   if(sub==='name'){const t=P(['acute','right','obtuse','acute','obtuse']),d=randAng(t),rot=R(0,359)*(Math.random()<.5?1:0)||R(0,3)*90,L1=R(70,105),L2=R(55,105);
     return choiceQ({key:'gn'+d+'_'+rot,prompt:'איזו זווית זו?',visual:`<div class="vcol corner-scope"><div class="angbox">${angleSVG(d,rot,L1,L2)}</div>${cornerBtn}</div>`,
       choices:['acute','right','obtuse'].map(k=>({label:'זווית '+ANG[k],value:k})),answer:t,c3:true,
-      hints:['נשווה את הזווית לפינה של דף: היא צרה יותר, רחבה יותר, או בדיוק כמוה?','לחצו על הכפתור "📄 פינת דף" – הוא מניח פינת דף על הזווית.',ANGEX],
+      hints:['נשווה את הזווית לפינה של דף: היא צרה יותר, רחבה יותר, או בדיוק כמוה?','לחצו על הכפתור "פינת דף" – הוא מניח פינת דף על הזווית.',ANGEX],
       explain:`זו <b>זווית ${ANG[t]}</b>. ${ANGEX}`});}
   if(sub==='compare'||sub==='compareH'){const hard=sub==='compareH';let d1,d2;const eqCase=Math.random()<(hard?.15:.2);
     if(eqCase){d1=d2=90}else if(hard){do{d1=R(30,150);d2=d1+P([-1,1])*R(15,22)}while(d2<25||d2>160)}else{do{d1=R(25,160);d2=R(25,160)}while(Math.abs(d1-d2)<25)}
     const big=d1>d2?1:2;const longArms=(hard||Math.random()<.65)?(big===1?2:1):(big);
     const L=i=>i===longArms?R(90,110):R(45,60);
     const ans=eqCase?'eq':d1>d2?'a':'b';
-    const vis=`<div class="vcol corner-scope"><div class="angs"><div class="angbox"><span class="alabel">א</span>${angleSVG(d1,R(0,3)*90+R(-20,20),L(1),L(1),'#ff4fa3',118)}</div><div class="angbox"><span class="alabel">ב</span>${angleSVG(d2,R(0,3)*90+R(-20,20),L(2),L(2),'#00b8d4',118)}</div></div>${cornerBtn}</div>`;
+    const vis=`<div class="vcol corner-scope"><div class="angs"><div class="angbox"><span class="alabel">א</span>${angleSVG(d1,R(0,3)*90+R(-20,20),L(1),L(1),'#d2302c',118)}</div><div class="angbox"><span class="alabel">ב</span>${angleSVG(d2,R(0,3)*90+R(-20,20),L(2),L(2),'#1f7f55',118)}</div></div>${cornerBtn}</div>`;
     return choiceQ({key:'gc'+d1+'_'+d2,prompt:'איזו זווית <span class="hl">גדולה יותר</span>?',visual:vis,
       choices:[{label:'זווית א',value:'a'},{label:'זווית ב',value:'b'},{label:'הן שוות',value:'eq'}],answer:ans,c3:true,
-      hints:['גודל הזווית נקבע לפי הפתיחה בין שתי הקרניים – לא לפי האורך שלהן! 📏','דמיינו שהזוויות הן פה של תנין 🐊: איזה פה פתוח יותר?','אפשר להשוות כל זווית לפינת דף: מי צרה ממנה ומי רחבה ממנה?'],
+      hints:['גודל הזווית נקבע לפי הפתיחה בין שתי הקרניים – לא לפי האורך שלהן!','דמיינו שהזוויות הן פה של תנין: איזה פה פתוח יותר?','אפשר להשוות כל זווית לפינת דף: מי צרה ממנה ומי רחבה ממנה?'],
       explain:eqCase?'שתי הזוויות הן זוויות ישרות, לכן <b>הן שוות</b> – גם אם הקרניים באורך שונה.':`זווית ${ans==='a'?'א':'ב'} <b>פתוחה יותר</b>, לכן היא גדולה יותר. אורך הקרניים לא משנה!`});}
   if(sub==='pick'){const types=shuffle(['acute','right','obtuse']),target=P(types),labels=['א','ב','ג'];
     const ds=types.map(randAng);
-    const vis=`<div class="vcol corner-scope"><div class="angs three">${types.map((t,i)=>`<div class="angbox"><span class="alabel">${labels[i]}</span>${angleSVG(ds[i],R(0,3)*90,R(80,100),R(80,100),['#7c4dff','#ff8a00','#00b8d4'][i])}</div>`).join('')}</div>${cornerBtn}</div>`;
+    const vis=`<div class="vcol corner-scope"><div class="angs three">${types.map((t,i)=>`<div class="angbox"><span class="alabel">${labels[i]}</span>${angleSVG(ds[i],R(0,3)*90,R(80,100),R(80,100),['#2b62c9','#c77700','#1f7f55'][i])}</div>`).join('')}</div>${cornerBtn}</div>`;
     return choiceQ({key:'gp'+ds.join('_')+target,prompt:`איזו מהזוויות היא <span class="hl">זווית ${ANG[target]}</span>?`,visual:vis,
       choices:labels.map((l,i)=>({label:'זווית '+l,value:types[i]})),answer:target,c3:true,
-      hints:[ANGEX,'לחצו על "📄 פינת דף" ובדקו כל זווית.','נפסול קודם את הזוויות שבטוח לא מתאימות.'],
+      hints:[ANGEX,'לחצו על "פינת דף" ובדקו כל זווית.','נפסול קודם את הזוויות שבטוח לא מתאימות.'],
       explain:`זווית ${labels[types.indexOf(target)]} היא <b>זווית ${ANG[target]}</b>. ${ANGEX}`});}
   if(sub==='draw'){const t=P(['acute','right','obtuse']);const start=t==='acute'?R(120,150):t==='obtuse'?R(30,60):P([R(30,55),R(125,150)]);
-    return {type:'draw',key:'gd'+t+start,target:t,start,prompt:`סרטטו <span class="hl">זווית ${ANG[t]}</span>: גררו את העיגול הסגול כדי לסובב את הקרן.`,
+    return {type:'draw',key:'gd'+t+start,target:t,start,prompt:`סרטטו <span class="hl">זווית ${ANG[t]}</span>: גררו את העיגול הכחול כדי לסובב את הקרן.`,
       visual:`<div class="vcol corner-scope"><div class="drawbox vcol"><svg id="drawsvg" viewBox="-130 -128 260 146">
         <polygon class="corner" points="0,0 50,0 50,-50 0,-50"/>
-        <path id="dArc" fill="#7c4dff" fill-opacity=".22" stroke="#7c4dff" stroke-width="2"/>
-        <path id="dSq" d="M18 0 L18 -18 L0 -18" fill="none" stroke="#e8457d" stroke-width="3" opacity="0"/>
-        <line x1="0" y1="0" x2="118" y2="0" stroke="#2d2250" stroke-width="7" stroke-linecap="round"/>
-        <line id="dArm" x1="0" y1="0" stroke="#7c4dff" stroke-width="7" stroke-linecap="round"/>
-        <circle r="7" fill="#2d2250"/>
-        <circle id="dRing" class="handle-ring" r="16" fill="#7c4dff"/>
-        <circle id="dHandle" r="16" fill="#7c4dff" stroke="#fff" stroke-width="4"/></svg>
+        <path id="dArc" fill="#2b62c9" fill-opacity=".22" stroke="#2b62c9" stroke-width="2"/>
+        <path id="dSq" d="M18 0 L18 -18 L0 -18" fill="none" stroke="#d2302c" stroke-width="3" opacity="0"/>
+        <line x1="0" y1="0" x2="118" y2="0" stroke="#1b2856" stroke-width="7" stroke-linecap="round"/>
+        <line id="dArm" x1="0" y1="0" stroke="#2b62c9" stroke-width="7" stroke-linecap="round"/>
+        <circle r="7" fill="#1b2856"/>
+        <circle id="dRing" class="handle-ring" r="16" fill="#2b62c9"/>
+        <circle id="dHandle" r="16" fill="#2b62c9" stroke="#fff" stroke-width="4"/></svg>
         <input type="range" id="drawRange" min="5" max="175" step="1" aria-label="גודל הזווית"></div>${cornerBtn}</div>`,
-      hints:[ANGEX,'לחצו על "📄 פינת דף" – היא תופיע ליד הקרן השחורה.',t==='right'?'כשהזווית ישרה בדיוק – יופיע סימן של ריבוע קטן ליד הקודקוד ⌐':'צריך שהקרן הסגולה תהיה רחוקה ברור מפינת הדף – לא קרוב מדי אליה.'],
+      hints:[ANGEX,'לחצו על "פינת דף" – היא תופיע ליד הקרן הכהה.',t==='right'?'כשהזווית ישרה בדיוק – יופיע סימן של ריבוע קטן ליד הקודקוד ⌐':'צריך שהקרן הכחולה תהיה רחוקה ברור מפינת הדף – לא קרוב מדי אליה.'],
       explain:`${ANGEX}`};}
   if(sub==='clock'){const h=P([1,2,3,4,5,7,8,9,10,11,3,9]);const deg=Math.min(h,12-h)*30;const t=deg===90?'right':deg<90?'acute':'obtuse';
-    let nums='';for(let i=1;i<=12;i++){const [x,y]=pt(42,90-i*30);nums+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#2d2250">${i}</text>`}
+    let nums='';for(let i=1;i<=12;i++){const [x,y]=pt(42,90-i*30);nums+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2856">${i}</text>`}
     const hp=pt(30,90-h*30);
-    const vis=`<div class="clock"><svg viewBox="-62 -62 124 124"><circle r="58" fill="#fff" stroke="#00b8d4" stroke-width="5"/>${nums}
-      <line x1="0" y1="0" x2="0" y2="-46" stroke="#7c4dff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="0" y1="0" x2="${hp[0]}" y2="${hp[1]}" stroke="#ff4fa3" stroke-width="7" stroke-linecap="round"/><circle r="5" fill="#2d2250"/></svg></div>`;
+    const vis=`<div class="clock"><svg viewBox="-62 -62 124 124"><circle r="58" fill="#fff" stroke="#1f7f55" stroke-width="5"/>${nums}
+      <line x1="0" y1="0" x2="0" y2="-46" stroke="#2b62c9" stroke-width="5" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="${hp[0]}" y2="${hp[1]}" stroke="#d2302c" stroke-width="7" stroke-linecap="round"/><circle r="5" fill="#1b2856"/></svg></div>`;
     return choiceQ({key:'gk'+h,prompt:`השעון מראה את השעה ${h}:00. איזו זווית יוצרים <span class="hl">שני המחוגים</span>?`,visual:vis,
       choices:['acute','right','obtuse'].map(k=>({label:'זווית '+ANG[k],value:k})),answer:t,c3:true,
       hints:['נסתכל רק על שני המחוגים – הם שתי הקרניים של הזווית, והמרכז הוא הקודקוד.','רבע מהשעון (3 "קפיצות" של שעה) יוצר בדיוק פינה של דף.',ANGEX],
@@ -1101,10 +1145,10 @@ function genAng(sub){
     const [nm,pts]=P(POLY),kinds=polyAngles(pts),flip=Math.random()<.5;
     const what=sub==='shape'?(Math.random()<.2?'all':'right'):P(['acute','obtuse']),ans=what==='all'?pts.length:kinds.filter(k=>k===what).length;
     const vis=`<div class="shape"><svg viewBox="0 0 200 160"><g ${flip?'transform="translate(200,0) scale(-1,1)"':''}>
-      <polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#e3f8fc" stroke="#00b8d4" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#d9f0e2" stroke="#1f7f55" stroke-width="5" stroke-linejoin="round"/>
       ${polyCorners(pts)}
       ${pts.map(p=>`<circle class="cdot" cx="${p[0]}" cy="${p[1]}" r="9"/>`).join('')}</g></svg></div>
-      <div class="vnote">👆 אפשר ללחוץ על פינה כדי לסמן שבדקתם אותה</div>`;
+      <div class="vnote">אפשר ללחוץ על פינה כדי לסמן שבדקתם אותה</div>`;
     const cnt=k=>kinds.filter(x=>x===k).length,summary=`${cnt('right')} ישרות, ${cnt('acute')} חדות ו-${cnt('obtuse')} קהות`;
     return numQ({key:'gs'+what+pts.join('_')+flip,prompt:what==='all'?`כמה <span class="hl">זוויות</span> יש ל${nm}?`:`כמה <span class="hl">זוויות ${ANGP[what]}</span> יש בצורה?`,
       visual:what==='all'?`<div class="vcol">${vis}</div>`:`<div class="vcol corner-scope">${vis}${cornerBtn}</div>`,answer:ans,
@@ -1112,8 +1156,8 @@ function genAng(sub){
         :['נבדוק כל פינה בנפרד – ונסמן אותה כדי לא לספור פעמיים.',ANGEX,what==='right'?'אפשר גם שאין אף זווית ישרה – ואז התשובה היא 0!':'אפשר גם שאין אף זווית כזו – ואז התשובה היא 0!'],
       explain:what==='all'?`ל${nm} יש <b>${ans}</b> זוויות – כמספר הפינות שלו.`:`בצורה הזו יש <b>${ans}</b> זוויות ${ANGP[what]}. (בסך הכל: ${summary})`});}
   if(sub==='isAngle'){/* which drawing is an angle? */
-    const L='stroke="#2d2250" stroke-width="6" stroke-linecap="round" fill="none"';
-    const F={angle:`<path d="M20 85 L105 85 M20 85 L75 20" ${L}/><circle cx="20" cy="85" r="6" fill="#ff4fa3"/>`,
+    const L='stroke="#1b2856" stroke-width="6" stroke-linecap="round" fill="none"';
+    const F={angle:`<path d="M20 85 L105 85 M20 85 L75 20" ${L}/><circle cx="20" cy="85" r="6" fill="#d2302c"/>`,
       gap:`<path d="M20 85 L105 85 M36 66 L80 18" ${L}/>`,
       curve:`<path d="M20 85 L105 85 M20 85 Q30 30 80 20" ${L}/>`,
       arc:`<path d="M95 25 Q15 20 25 85" ${L}/>`,
@@ -1140,10 +1184,10 @@ function genAng(sub){
     do{ds=[R(lo,hi),R(lo,hi),R(lo,hi)]}while(Math.min(Math.abs(ds[0]-ds[1]),Math.abs(ds[1]-ds[2]),Math.abs(ds[0]-ds[2]))<gap);
     const target=ds.indexOf(big?Math.max(...ds):Math.min(...ds)),order=[...ds].sort((a,b)=>a-b);
     const len=d=>{const r=order.indexOf(d);return big?[95,75,50][r]:[50,75,95][r]};/* misleading arm lengths */
-    const vis=`<div class="vcol corner-scope"><div class="angs three">${ds.map((d,i)=>`<div class="angbox"><span class="alabel">${labels[i]}</span>${angleSVG(d,R(0,3)*90+R(-20,20),len(d),len(d),['#7c4dff','#ff8a00','#00b8d4'][i],110)}</div>`).join('')}</div>${cornerBtn}</div>`;
+    const vis=`<div class="vcol corner-scope"><div class="angs three">${ds.map((d,i)=>`<div class="angbox"><span class="alabel">${labels[i]}</span>${angleSVG(d,R(0,3)*90+R(-20,20),len(d),len(d),['#2b62c9','#c77700','#1f7f55'][i],110)}</div>`).join('')}</div>${cornerBtn}</div>`;
     return choiceQ({key:'gx'+ds.join('_')+big+hard,prompt:`איזו זווית היא <span class="hl">הכי ${big?'גדולה':'קטנה'}</span>?`,visual:vis,
       choices:labels.map((l,i)=>({label:'זווית '+l,value:i})),answer:target,c3:true,
-      hints:['גודל הזווית נקבע לפי הפתיחה בין השוקיים – לא לפי האורך שלהן! 📏',`דמיינו פה של תנין 🐊: איזה פה פתוח הכי ${big?'הרבה':'מעט'}?`,'אפשר להשוות כל זווית לפינת דף.'],
+      hints:['גודל הזווית נקבע לפי הפתיחה בין השוקיים – לא לפי האורך שלהן!',`דמיינו פה של תנין: איזה פה פתוח הכי ${big?'הרבה':'מעט'}?`,'אפשר להשוות כל זווית לפינת דף.'],
       explain:`זווית ${labels[target]} ${big?'פתוחה הכי הרבה':'פתוחה הכי מעט'}, לכן היא <b>הכי ${big?'גדולה':'קטנה'}</b>. אורך השוקיים לא משנה!`});}
 }
 const ANGP={acute:'חדות',right:'ישרות',obtuse:'קהות'};
@@ -1165,13 +1209,13 @@ function polyAngles(p){const n=p.length;return p.map((v,i)=>{const A=p[(i+n-1)%n
 
 /* ================== topics ================== */
 const TOPICS=[
- {id:'pv',name:'המבנה העשרוני',sub:'מאות, עשרות ויחידות עד 1,000',icon:'🏰',c:'#7c4dff',cd:'#5a2fd6',gen:genPV,subs:['digit','compose','value','expand','blocks','compare','plusminus','build','wordsAny','valueWhich','between','hundreds','money'],hard:['composeH','plusminusH','compareExp','props']},
- {id:'seq',name:'סדרות',sub:'מגלים את הכלל הסודי',icon:'🐾',c:'#00b8d4',cd:'#0090a8',gen:genSeq,subs:['missing','missing','next','rule','twoAhead'],hard:['missingH','twoAheadH','firstH']},
- {id:'add',name:'חיבור וחיסור',sub:'עד 100 עם המרה, עד 1,000 בלי',icon:'➕',c:'#ff8a00',cd:'#d06a00',gen:genAdd,subs:['add2','sub2','add3','sub3','missing','round','add2','sub2','jump','missing3'],hard:['chain3','mixChain','missingSub','paren','chain3d','cmpNoCalc']},
- {id:'mul',name:'כפל וחילוק',sub:'עד 100 – לוח הכפל',icon:'✖️',c:'#ff4fa3',cd:'#c2366f',gen:genMul,subs:['prod','prod','div','div','missing','array','tf','which','family','missingDiv','multipleOf','notMultiple'],hard:['chainMul','chainMD','chainMD','cmpExpr','ineqMul','commut']},
- {id:'divis',name:'סימני התחלקות',sub:'ב-2, ב-5 וב-10',icon:'🔍',c:'#22c55e',cd:'#15803d',gen:genDiv,subs:['yn','yn','which','whichNot','both','digit','build','coins'],hard:['notBoth','countDiv','cond','buildH']},
- {id:'word',name:'שאלות מילוליות',sub:'סיפורים עם מספרים',icon:'📖',c:'#ef4444',cd:'#b91c1c',gen:genWord,subs:[...WP.map((_,i)=>i).filter(i=>i!==12&&i!==13),'op','op','op'],hard:[12,13,...WPH.map((_,i)=>'h'+i)]},
- {id:'ang',name:'זוויות',sub:'שיום, השוואה וסרטוט',icon:'📐',c:'#eab308',cd:'#a16207',gen:genAng,subs:['name','name','compare','pick','draw','draw','clock','shape','isAngle','name4','relation','extreme'],hard:['compareH','poly','extremeH']},
+ {id:'pv',name:'המבנה העשרוני',sub:'מאות, עשרות ויחידות עד 1,000',gen:genPV,subs:['digit','compose','value','expand','blocks','compare','plusminus','build','wordsAny','valueWhich','between','hundreds','money'],hard:['composeH','plusminusH','compareExp','props']},
+ {id:'seq',name:'סדרות',sub:'מגלים את הכלל הסודי',gen:genSeq,subs:['missing','missing','next','rule','twoAhead'],hard:['missingH','twoAheadH','firstH']},
+ {id:'add',name:'חיבור וחיסור',sub:'עד 100 עם המרה, עד 1,000 בלי',gen:genAdd,subs:['add2','sub2','add3','sub3','missing','round','add2','sub2','jump','missing3'],hard:['chain3','mixChain','missingSub','paren','chain3d','cmpNoCalc']},
+ {id:'mul',name:'כפל וחילוק',sub:'עד 100 – לוח הכפל',gen:genMul,subs:['prod','prod','div','div','missing','array','tf','which','family','missingDiv','multipleOf','notMultiple'],hard:['chainMul','chainMD','chainMD','cmpExpr','ineqMul','commut']},
+ {id:'divis',name:'סימני התחלקות',sub:'ב-2, ב-5 וב-10',gen:genDiv,subs:['yn','yn','which','whichNot','both','digit','build','coins'],hard:['notBoth','countDiv','cond','buildH']},
+ {id:'word',name:'שאלות מילוליות',sub:'סיפורים עם מספרים',gen:genWord,subs:[...WP.map((_,i)=>i).filter(i=>i!==12&&i!==13),'op','op','op'],hard:[12,13,...WPH.map((_,i)=>'h'+i)]},
+ {id:'ang',name:'זוויות',sub:'שיום, השוואה וסרטוט',gen:genAng,subs:['name','name','compare','pick','draw','draw','clock','shape','isAngle','name4','relation','extreme'],hard:['compareH','poly','extremeH']},
 ];
 /* n questions; the last hardN come from the topic's harder question types */
 function genN(t,n,hardN=0){
@@ -1198,7 +1242,7 @@ const SFX={click:()=>tone(660,.06,'triangle',.08),good:()=>[523,659,784,1047].fo
 /* ================== confetti ================== */
 const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
 function confetti(n=80,x=.5,y=.35){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
-  const cols=['#7c4dff','#ff4fa3','#ffc928','#22c55e','#00b8d4','#ff8a00'];
+  const cols=['#1b2856','#2b62c9','#ffcb2e','#1f7f55','#d2302c'];
   for(let i=0;i<n;i++)parts.push({x:x*cv.width,y:y*cv.height,vx:(Math.random()-.5)*16*devicePixelRatio,vy:(-Math.random()*14-4)*devicePixelRatio,s:(6+Math.random()*7)*devicePixelRatio,c:P(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4,life:0});
   if(!raf)loop();}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.45*devicePixelRatio;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life++;
@@ -1216,12 +1260,12 @@ const lenses=(f)=>f(43)+f(77);
 const arms=c=>`<path d="M26 50 L17 46 M94 50 L103 46" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
 const heart=(x,y)=>`M${x} ${y+14} C${x-22} ${y}, ${x-13} ${y-19}, ${x} ${y-7} C${x+13} ${y-19}, ${x+22} ${y}, ${x} ${y+14} Z`;
 const CATS=[
-  {id:'hat',name:'כובעים',icon:'🎩',vb:'10 -28 100 66'},
-  {id:'glasses',name:'משקפיים',icon:'👓',vb:'14 32 92 44'},
-  {id:'shirt',name:'חולצות',icon:'👕',vb:'12 70 96 54'},
-  {id:'shoes',name:'נעליים',icon:'👟',vb:'28 100 64 36'},
-  {id:'acc',name:'אביזרים',icon:'🎀',vb:'20 20 100 90'},
-  {id:'color',name:'צבעים',icon:'🎨',vb:'0 -10 120 140'}];
+  {id:'hat',name:'כובעים',vb:'10 -28 100 66'},
+  {id:'glasses',name:'משקפיים',vb:'14 32 92 44'},
+  {id:'shirt',name:'חולצות',vb:'12 70 96 54'},
+  {id:'shoes',name:'נעליים',vb:'28 100 64 36'},
+  {id:'acc',name:'אביזרים',vb:'20 20 100 90'},
+  {id:'color',name:'צבעים',vb:'0 -10 120 140'}];
 const DEF_PAL={ear:'#6a3de8',wing:'#5a2fd6',body:'#7c4dff',belly:'#ddd2ff',feather:'#b39dff'};
 const PRICES=[30,60,100,150,250];
 const ITEMS=[
@@ -1287,29 +1331,28 @@ ${w('glasses')}
 ${w('shoes')}${w('acc')}
 ${w('hat')||'<path d="M34 16 L60 4 L86 16 L60 28 Z" fill="#2d2250"/><path d="M86 16 L86 30" stroke="#ffc928" stroke-width="3"/><circle cx="86" cy="32" r="3.5" fill="#ffc928"/>'}</g></svg>`};
 function owlMood(el,m){const o=el.querySelector('.owl');if(!o)return;o.classList.remove('happy','sad','think');void o.offsetWidth;if(m)o.classList.add(m)}
-const MSG={good:['מעולה! 🌟','בול! 🎯','כל הכבוד! 👏','וואו, איזה מוח! 🧠','פצצה! 💥','מדהים! 🚀','נהדר! ✨','אלופים! 🏆','יש! 🎉'],
-  retry:['כמעט! ננסה שוב? 💪','לא נורא – עוד ניסיון אחד! 🙂','אולי רמז יעזור? 💡 אפשר לנסות שוב.'],
-  fail:['לא נורא! ככה לומדים 💜','טעויות עוזרות לנו לגדול 🌱','בפעם הבאה זה יצליח! 💪'],
-  start:['יאללה, מתחילים! 🚀','אני פה לעזור – יש כפתור עזרה 💡','בהצלחה! קוראים לאט ובזהירות 🧐'],
-  think:['חושבים... 🤔 קחו את הזמן.','שאלה מעניינת! 🧐','אתם יכולים! 💪','קודם קוראים טוב את השאלה 👀']};
+const MSG={good:['מעולה!','בול!','כל הכבוד!','וואו, איזה מוח!','פצצה!','מדהים!','נהדר!','אלופים!','יש!'],
+  retry:['כמעט! ננסה שוב?','לא נורא – עוד ניסיון אחד!','אולי רמז יעזור? אפשר לנסות שוב.'],
+  fail:['לא נורא! ככה לומדים','טעויות עוזרות לנו לגדול','בפעם הבאה זה יצליח!'],
+  start:['יאללה, מתחילים!','אני פה לעזור – יש כפתור עזרה','בהצלחה! קוראים לאט ובזהירות'],
+  think:['חושבים... קחו את הזמן.','שאלה מעניינת!','אתם יכולים!','קודם קוראים טוב את השאלה']};
 const STICKERS=['🦄','🐙','🦖','🚀','🍩','🐼','🌈','🦊','🐳','🍉','🎸','🐝','🦋','🐸','🍕','⚽','🎨','🐧','🦁','🍦','🌵','🐢','🎈','🦉','🐬','🍓','🌻','🐨','🛸','🧁'];
 
 /* ================== home ================== */
 function daysLeft(){const t=new Date(2026,10,25),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
-function starsHTML(n,max=3){let s='';for(let i=0;i<max;i++)s+=`<span class="${i<n?'':'star-off'}">⭐</span>`;return s}
+function starsHTML(n,max=3){let s='';for(let i=0;i<max;i++)s+=`<span class="${i<n?'':'star-off'}">${STAR}</span>`;return s}
 function renderHome(){
   const total=Object.values(DATA.best).reduce((a,b)=>a+b,0),d=daysLeft();
   $('home').innerHTML=`
-   <header class="hero"><div class="owl-wrap" id="homeOwl">${owlSVG()}</div>
-    <div><h1>פרופסור ינשופי</h1><p>מתאמנים למבחן של כיתה ג׳ עם ינשופי 🦉</p></div></header>
-   <div class="bubble-home">${d>0?`היי! נשארו עוד <b>${d} ימים</b> למבחן. `:''}בחרו נושא – בכל סיבוב 10 שאלות חדשות. אם נתקעים, לוחצים על 💡 עזרה!</div>
-   <div class="stats"><span class="chip">⭐ ${total}/${(TOPICS.length+1)*3}</span><span class="chip">${COIN} ${DATA.coins}</span><span class="chip">🎁 ${DATA.stickers.length}/${STICKERS.length}</span>${d>0?`<span class="chip count">📅 עוד ${d} ימים</span>`:''}</div>
-   <div class="topics">${TOPICS.map(t=>`<button class="tcard" style="--c:${t.c};--cd:${t.cd}" data-topic="${t.id}">
-     <span class="ic">${t.icon}</span><span class="nm">${t.name}</span><span class="sb">${t.sub}</span><div class="st">${starsHTML(DATA.best[t.id]||0)}</div></button>`).join('')}</div>
-   <button class="bigbtn" data-topic="mix">🏆 אתגר מסכם – כל הנושאים <span style="font-size:16px">${starsHTML(DATA.best.mix||0)}</span></button>
-   <div class="row"><button class="btn store" id="goStore">🛍️ החנות של ינשופי</button><button class="btn ward" id="goWardrobe">👗 ארון הבגדים</button></div>
-   <div class="row"><button class="btn" id="goStickers">🎁 המדבקות שלי</button><button class="btn" id="goSettings">⚙️ הגדרות</button></div>
-   ${instEvt?`<div class="installrow"><button class="btn" id="goInstall" aria-label="התקנת האפליקציה">⬇️ התקנה</button><span>ניתן לשחק גם בדפדפן</span></div>`:''}
+   <header class="cover"><div class="owl-wrap" id="homeOwl">${owlSVG()}</div>
+    <div class="label"><h1>פרופסור ינשופי</h1><p>מתאמנים למבחן של כיתה ג׳</p>
+     <dl><div><dt>כוכבים</dt><dd>${total} מתוך ${(TOPICS.length+1)*3}</dd></div><div><dt>מטבעות</dt><dd>${DATA.coins}</dd></div><div><dt>מדבקות</dt><dd>${DATA.stickers.length} מתוך ${STICKERS.length}</dd></div></dl></div></header>
+   <div class="bubble-home">${d>0?`נשארו עוד <b>${d} ימים</b> למבחן. `:''}בחרו נושא. בכל סיבוב יש 10 שאלות חדשות, ואם נתקעים לוחצים על ״עזרה״.</div>
+   <div class="topics">${TOPICS.map(t=>`<button class="tcard" data-topic="${t.id}">
+     <span class="ic">${TIC[t.id]}</span><span class="tx"><span class="nm">${t.name}</span><span class="sb">${t.sub}</span></span><span class="st">${starsHTML(DATA.best[t.id]||0)}</span></button>`).join('')}
+   <button class="tcard exam" data-topic="mix"><span class="ic">${TIC.mix}</span><span class="tx"><span class="nm">אתגר מסכם</span><span class="sb">שאלות מכל הנושאים</span></span><span class="st">${starsHTML(DATA.best.mix||0)}</span></button></div>
+   <nav class="homenav"><button id="goStore">${IC.shop}חנות</button><button id="goWardrobe">${IC.hanger}ארון</button><button id="goStickers">${IC.album}מדבקות</button><button id="goSettings">${IC.gear}הגדרות</button></nav>
+   ${instEvt?`<div class="installrow"><button class="btn" id="goInstall" aria-label="התקנת האפליקציה">התקנה</button><span>ניתן לשחק גם בדפדפן</span></div>`:''}
    <p class="disclaimer">התרגילים במשחק זה עלולים להיות קשים מדי, קלים מדי, או מחוץ לחומר, וייתכן שיש בו גם באגים, אז מומלץ ללמוד את הנושאים מהחומר של הכתה ולהשתמש במשחק ככלי עזר לתרגול.</p>`;
   $('home').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{SFX.click();startRound(b.dataset.topic)});
   $('goStickers').onclick=()=>{SFX.click();renderStickers();show('stickers')};
@@ -1331,7 +1374,7 @@ function startRound(tid){
   const qs=isMix?genMix():genN(TOPICS.find(t=>t.id===tid),10,DATA.settings.level==='classic'?0:3);
   G_={tid,qs,i:0,score:0,correct:0,first:0,res:[],streak:0,coinsStart:DATA.coins};
   const t=TOPICS.find(t=>t.id===tid);
-  $('tname').textContent=isMix?'🏆 אתגר מסכם':`${t.icon} ${t.name}`;
+  $('tname').textContent=isMix?'אתגר מסכם':t.name;
   $('owlMini').innerHTML=owlSVG();
   show('game');renderQ();say(P(MSG.start));
 }
@@ -1346,40 +1389,41 @@ function renderQ(){
   const q=G_.qs[G_.i];q.attempts=0;q.hintsShown=0;q.done=false;
   q.max=q.type==='choice'&&q.choices.length<=2?1:2;
   const tp=TOPICS.find(t=>t.id===q.topic);
-  $('qnum').innerHTML=`שאלה ${G_.i+1} מתוך ${G_.qs.length}`+(G_.tid==='mix'?` · ${tp.icon} ${tp.name}`:'')+(q.hard?`<span class="hardtag">💪 שאלת אתגר · עד ${PTS.hard[0]} ${COIN}</span>`:'');
+  $('qnum').innerHTML=`<span>שאלה ${G_.i+1} מתוך ${G_.qs.length}</span>`+(G_.tid==='mix'?`<span>${tp.name}</span>`:'')+(q.hard?`<span class="hardtag">שאלת אתגר, עד ${PTS.hard[0]} ${COIN}</span>`:'');
   $('prompt').innerHTML=q.prompt;$('visual').innerHTML=q.visual||'';$('hints').innerHTML='';fitBig();
   $('feedback').classList.add('hidden');$('gcoins').textContent=DATA.coins+G_.score;
   updHintBtn();renderProgress();renderAnswer(q);
   $('visual').querySelectorAll('[data-corner]').forEach(b=>b.onclick=()=>{const sc=b.closest('.corner-scope');sc.classList.toggle('show-corner');b.classList.toggle('on');SFX.click()});
   $('visual').querySelectorAll('.cdot').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('m');SFX.click()}));
   if(q.type==='draw')initDraw(q);
-  const st=$('streak');st.classList.toggle('on',G_.streak>=2);st.textContent=`🔥 ${G_.streak}`;
+  const st=$('streak');st.classList.toggle('on',G_.streak>=2);st.textContent=`${G_.streak} ברצף`;
 }
 function updHintBtn(){const q=G_.qs[G_.i],b=$('hintBtn'),left=q.hints.length-q.hintsShown;
-  b.disabled=left<=0||q.done;b.textContent=left>0?`💡 עזרה (${left} נשארו)`:'💡 נגמרה העזרה';b.classList.remove('glow')}
+  b.disabled=left<=0||q.done;b.innerHTML=IC.bulb+(left>0?`עזרה (${left===1?'נשאר 1':`נשארו ${left}`})`:'נגמרה העזרה');b.classList.remove('glow')}
 $('hintBtn').onclick=()=>{const q=G_.qs[G_.i];if(q.hintsShown>=q.hints.length||q.done)return;
-  const h=q.hints[q.hintsShown++];const d=document.createElement('div');d.className='hint';d.innerHTML=`<span class="hn">💡${q.hintsShown}</span><span>${h}</span>`;
-  $('hints').appendChild(d);SFX.hint();say(P(['הנה רמז קטן! 💡','רמז בדרך… 🦉','בואו נחשוב יחד 🤔']),'think');updHintBtn();d.scrollIntoView({behavior:'smooth',block:'nearest'})};
+  const h=q.hints[q.hintsShown++];const d=document.createElement('div');d.className='hint';d.innerHTML=`<span class="hn">${q.hintsShown}.</span><span>${h}</span>`;
+  $('hints').appendChild(d);SFX.hint();say(P(['הנה רמז קטן!','רמז בדרך…','בואו נחשוב יחד']),'think');updHintBtn();d.scrollIntoView({behavior:'smooth',block:'nearest'})};
 let typed='';
+const cells=t=>[...t.padStart(4,' ')].map(c=>`<i>${c.trim()}</i>`).join('');
 function renderAnswer(q){
   const A=$('answerArea');typed='';A.classList.remove('over');
   if(q.type==='num'){
-    A.innerHTML=`<div class="ansbox empty" id="ansbox"></div><div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join('')}
-     <button class="key del" data-k="del" aria-label="מחיקה">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok" aria-label="בדיקה">✓</button></div>`;
+    A.innerHTML=`<div class="ansbox empty" id="ansbox">${cells('')}</div><div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join('')}
+     <button class="key del" data-k="del" aria-label="מחיקה">${IC.del}</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok" aria-label="בדיקה">${IC.ok}</button></div>`;
     A.querySelectorAll('.key').forEach(b=>b.onclick=()=>keyPress(b.dataset.k));
   }else if(q.type==='choice'){
     const n=q.choices.length;
     A.innerHTML=`<div class="choices ${q.c3||n===3?'c3':''}">${q.choices.map((c,i)=>`<button class="choice ${c.big?'big':''}" data-i="${i}">${c.label}</button>`).join('')}</div>`;
     A.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(q.done||b.classList.contains('wrong'))return;submit(q.choices[+b.dataset.i].value,b)});
   }else if(q.type==='draw'){
-    A.innerHTML=`<div class="checkrow"><button class="btn green" id="drawCheck">✓ בדיקה</button></div>`;
+    A.innerHTML=`<div class="checkrow"><button class="btn green" id="drawCheck">בדיקה</button></div>`;
     $('drawCheck').onclick=()=>{if(!q.done)submit(q.cur)};
   }
 }
 function keyPress(k){const q=G_.qs[G_.i];if(q.done)return;SFX.click();
   if(k==='del')typed=typed.slice(0,-1);else if(k==='ok'){if(typed!=='')submit(+typed);else shakeEl($('ansbox'));return}
   else if(typed.length<4)typed=(typed==='0'?'':typed)+k;
-  const b=$('ansbox');b.textContent=typed;b.classList.toggle('empty',typed==='')}
+  const b=$('ansbox');b.innerHTML=cells(typed);b.classList.toggle('empty',typed==='')}
 document.addEventListener('keydown',e=>{
   if(!$('game').classList.contains('active'))return;const q=G_.qs[G_.i];
   if(q.done&&(e.key==='Enter'||e.key===' ')){const nb=$('nextBtn');if(nb){e.preventDefault();nb.click()}return}
@@ -1399,13 +1443,13 @@ function submit(v,btn){
     if(btn)btn.classList.add('right');
     SFX.good();say(P(MSG.good),'happy');floatPlus('+'+pts+' '+COIN,btn||$('answerArea'));
     if(G_.streak>0&&G_.streak%3===0)confetti(60,.5,.3);else confetti(28,.5,.45);
-    feedback(true,`${P(MSG.good)}${G_.streak>=3?` &nbsp;🔥 ${G_.streak} ברצף!`:''}`,'');
+    feedback(true,`${P(MSG.good)}${G_.streak>=3?` ${G_.streak} ברצף!`:''}`,'');
   }else{
     if(btn){btn.classList.add('wrong');shakeEl(btn)}else shakeEl($('ansbox')||$('drawCheck'));
     SFX.bad();G_.streak=0;
     if(q.attempts<q.max){say(P(MSG.retry),'sad');const hb=$('hintBtn');if(!hb.disabled)hb.classList.add('glow');
-      if(q.type==='num'){typed='';setTimeout(()=>{const b=$('ansbox');if(b){b.textContent='';b.classList.add('empty')}},450)}
-      if(q.type==='draw')say('כמעט! נסובב עוד קצת ונבדוק שוב 💪 (אפשר להיעזר בפינת הדף)','sad');
+      if(q.type==='num'){typed='';setTimeout(()=>{const b=$('ansbox');if(b){b.innerHTML=cells('');b.classList.add('empty')}},450)}
+      if(q.type==='draw')say('כמעט! נסובב עוד קצת ונבדוק שוב (אפשר להיעזר בפינת הדף)','sad');
     }else{
       q.done=true;G_.res[G_.i]='bad';
       let ansTxt='';
@@ -1413,7 +1457,7 @@ function submit(v,btn){
       else if(q.type==='choice'){const c=q.choices.find(c=>c.value===q.answer);ansTxt=`התשובה הנכונה: <b>${c.label}</b><br>`;
         document.querySelectorAll('.choice').forEach((b,i)=>{if(q.choices[i].value===q.answer)b.classList.add('right')})}
       else ansTxt=`היה צריך לסרטט <b>זווית ${ANG[q.target]}</b>.<br>`;
-      say(P(MSG.fail),'sad');feedback(false,'נלמד את זה יחד 💜',ansTxt+q.explain);
+      say(P(MSG.fail),'sad');feedback(false,'נלמד את זה יחד',ansTxt+q.explain);
     }
   }
   updHintBtn();renderProgress();
@@ -1424,11 +1468,11 @@ function feedback(good,title,body){const f=$('feedback');f.className='feedback '
   /* question is over: hide the keypad / check button so the feedback sits right under the answer */
   $('answerArea').classList.add('over');const ab=$('ansbox');if(ab)ab.classList.add(good?'good':'bad');
   const last=G_.i>=G_.qs.length-1;
-  f.innerHTML=`<div class="ft">${title}</div>${body?`<div>${body}</div>`:''}<button class="btn ${good?'green':'primary'}" id="nextBtn">${last?'🏁 לסיכום':'לשאלה הבאה ⬅'}</button>`;
+  f.innerHTML=`<div class="ft">${title}</div>${body?`<div>${body}</div>`:''}<button class="btn ${good?'green':'primary'}" id="nextBtn">${last?'לסיכום':'לשאלה הבאה'}</button>`;
   $('nextBtn').onclick=()=>{SFX.click();if(last)endRound();else{G_.i++;renderQ();say(P(MSG.think));}};
   setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
 }
-$('quit').onclick=()=>{SFX.click();openModal(`<h3>לצאת מהסיבוב? 🦉</h3><p>ההתקדמות בסיבוב הזה לא תישמר, והמטבעות שצברתם בסיבוב הזה ילכו לאיבוד. מטבעות מקבלים רק בסוף סיבוב שלם.</p>
+$('quit').onclick=()=>{SFX.click();openModal(`<h3>לצאת מהסיבוב?</h3><p>ההתקדמות בסיבוב הזה לא תישמר, והמטבעות שצברתם בסיבוב הזה ילכו לאיבוד. מטבעות מקבלים רק בסוף סיבוב שלם.</p>
   <div class="row"><button class="btn primary" id="mYes">כן, לתפריט</button><button class="btn" id="mNo">להמשיך לשחק</button></div>`);
   $('mYes').onclick=()=>{closeModal();renderHome();show('home')};$('mNo').onclick=closeModal};
 
@@ -1469,34 +1513,34 @@ function endRound(){
   Object.entries(byT).forEach(([k,v])=>DATA.recent[k]=[...v,...(DATA.recent[k]||[])].slice(0,40));
   let newSt=null;if(stars===3){const left=STICKERS.filter(s=>!DATA.stickers.includes(s));if(left.length){newSt=P(left);DATA.stickers.push(newSt)}}
   save();
-  const msg=stars===3?'אלופים! שליטה מלאה בנושא 🏆':stars===2?'עבודה מצוינת! עוד קצת אימון ונגיע ל-3 כוכבים ✨':stars===1?'התחלה טובה! כדאי לשחק שוב ולהיעזר ברמזים 💡':'לא נורא! כל סיבוב מלמד משהו חדש 🌱';
-  $('end').innerHTML=`<div class="endcard"><div class="owl-wrap" id="endOwl">${owlSVG()}</div>
-    <div class="bigstars">${[0,1,2].map(i=>`<span class="${i<stars?'':'star-off'}">⭐</span>`).join('')}</div>
-    <h2>${G_.correct} מתוך ${n} תשובות נכונות</h2>
-    <p>${G_.first} מהן כבר בניסיון הראשון · הרווחתם ${COIN} ${G_.score}</p>
-    <p style="font-weight:700;color:var(--ink)">${msg}</p>
+  const msg=stars===3?'אלופים! שליטה מלאה בנושא':stars===2?'עבודה מצוינת! עוד קצת אימון ונגיע ל-3 כוכבים':stars===1?'התחלה טובה! כדאי לשחק שוב ולהיעזר ברמזים':'לא נורא! כל סיבוב מלמד משהו חדש';
+  $('end').innerHTML=`<div class="endcard"><div class="marked"><div class="owl-wrap" id="endOwl">${owlSVG()}</div>
+     <div class="grade" role="img" aria-label="${G_.correct} מתוך ${n}">${G_.correct}/${n}<svg viewBox="0 0 160 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M118 12C70-4 12 14 8 54c-3 38 52 52 96 44 40-7 58-38 44-62C138 16 104 6 62 16"/></svg></div></div>
+    <div class="bigstars">${[0,1,2].map(i=>`<span class="${i<stars?'':'star-off'}">${STAR}</span>`).join('')}</div>
+    <h2>${msg}</h2>
+    <p>${G_.correct} תשובות נכונות, ${G_.first} מהן בניסיון הראשון. הרווחתם ${COIN} ${G_.score}</p>
     ${newSt?`<div class="newsticker">קיבלתם מדבקה חדשה לאוסף!<span class="em">${newSt}</span></div>`:''}
-    <div class="row"><button class="btn primary" id="again">🔁 עוד סיבוב (שאלות חדשות)</button><button class="btn" id="toMenu">🏠 לתפריט</button></div></div>`;
+    <div class="row"><button class="btn primary" id="again">עוד סיבוב (שאלות חדשות)</button><button class="btn" id="toMenu">לתפריט</button></div></div>`;
   $('again').onclick=()=>{SFX.click();startRound(G_.tid)};$('toMenu').onclick=()=>{SFX.click();renderHome();show('home')};
   show('end');setTimeout(()=>{owlMood($('endOwl'),stars>=2?'happy':'');if(stars>=2){SFX.win();confetti(160,.5,.25)}},300);
 }
 
 /* ================== stickers & settings ================== */
 function renderStickers(){
-  $('stickers').innerHTML=`<div class="topbar"><button class="xbtn" id="stBack">✕</button><h2 class="ttl">🎁 אוסף המדבקות</h2></div>
-   <div class="bubble-home">כל סיבוב עם <b>3 כוכבים</b> ⭐⭐⭐ פותח מדבקה חדשה! אספתם ${DATA.stickers.length} מתוך ${STICKERS.length}.</div>
-   <div class="sgrid">${STICKERS.map(s=>DATA.stickers.includes(s)?`<div>${s}</div>`:'<div class="lock">❓</div>').join('')}</div>`;
+  $('stickers').innerHTML=`<div class="topbar"><button class="xbtn" id="stBack">✕</button><h2 class="ttl">אוסף המדבקות</h2></div>
+   <div class="bubble-home">כל סיבוב עם <b>3 כוכבים</b> פותח מדבקה חדשה! אספתם ${DATA.stickers.length} מתוך ${STICKERS.length}.</div>
+   <div class="sgrid">${STICKERS.map((s,i)=>DATA.stickers.includes(s)?`<div>${s}</div>`:`<div class="lock">${i+1}</div>`).join('')}</div>`;
   $('stBack').onclick=()=>{renderHome();show('home')};
 }
 let instEvt=null;
-const APP_VERSION='v25'; /* keep in sync with VERSION in sw.js */
+const APP_VERSION='v26'; /* keep in sync with VERSION in sw.js */
 function renderSettings(){const S=DATA.settings;
-  $('settings').innerHTML=`<div class="topbar"><button class="xbtn" id="setBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">⚙️ הגדרות</h2></div>
-   <div class="setcard"><h3>📚 רמת השאלות בנושאים</h3><p>בכל סיבוב של נושא יש 10 שאלות.</p>
-    <div class="seg"><button data-level="classic" class="${S.level==='classic'?'on':''}">🙂 רגילה<small>כל 10 השאלות ברמה רגילה</small></button>
-     <button data-level="challenge" class="${S.level==='challenge'?'on':''}">💪 עם אתגר<small>3 השאלות האחרונות קשות יותר</small></button></div></div>
+  $('settings').innerHTML=`<div class="topbar"><button class="xbtn" id="setBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">הגדרות</h2></div>
+   <div class="setcard"><h3>רמת השאלות בנושאים</h3><p>בכל סיבוב של נושא יש 10 שאלות.</p>
+    <div class="seg"><button data-level="classic" class="${S.level==='classic'?'on':''}">רגילה<small>כל 10 השאלות ברמה רגילה</small></button>
+     <button data-level="challenge" class="${S.level==='challenge'?'on':''}">עם אתגר<small>3 השאלות האחרונות קשות יותר</small></button></div></div>
    <div class="setcard" id="mixCard"></div>
-   <div class="setcard resetcard"><button class="btn danger" id="resetGame">🗑️ איפוס משחק</button></div>
+   <div class="setcard resetcard"><button class="btn danger" id="resetGame">איפוס משחק</button></div>
    <div class="appver">גרסה ${APP_VERSION}</div>`;
   $('setBack').onclick=()=>{SFX.click();renderHome();show('home')};
   $('settings').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{S.level=b.dataset.level;save();SFX.click();renderSettings()});
@@ -1505,9 +1549,9 @@ function renderSettings(){const S=DATA.settings;
 }
 /* ---- game reset: three stacked, increasingly dramatic confirmations ---- */
 const RESET_STEPS=[
-  {t:'בטוחים שרוצים לאפס? 😢',p:'כל ההתקדמות, התלבושות, המדבקות והמטבעות יאבדו לנצח!',yes:'כן, לאפס',no:'אין סיכוי!'},
-  {t:'אל תעשו את זה! 😭',p:'תחשבו על כל העבודה שעשיתם! על כל הכוכבים ועל כל המדבקות...',yes:'כן, אני בטוח',no:'לא, אני לא רוצה לאפס'},
-  {t:'הזדמנות אחרונה להתחרט! 🥺',p:'כל ההתקדמות תלך לאבדון. זה סופי, אי אפשר לשחזר!',yes:'כן, סופי!',no:'לא רוצה לאפס!'}];
+  {t:'בטוחים שרוצים לאפס?',p:'כל ההתקדמות, התלבושות, המדבקות והמטבעות יאבדו לנצח!',yes:'כן, לאפס',no:'אין סיכוי!'},
+  {t:'אל תעשו את זה!',p:'תחשבו על כל העבודה שעשיתם! על כל הכוכבים ועל כל המדבקות...',yes:'כן, אני בטוח',no:'לא, אני לא רוצה לאפס'},
+  {t:'הזדמנות אחרונה להתחרט!',p:'כל ההתקדמות תלך לאבדון. זה סופי, אי אפשר לשחזר!',yes:'כן, סופי!',no:'לא רוצה לאפס!'}];
 const owlCrying=()=>owlSVG().replace(/<\/g><\/svg>$/,'<path class="brow" d="M28 44 L55 34 M92 44 L65 34"/><path class="tear" d="M34 66 q-7 11 0 16 q7 -5 0 -16 Z"/><path class="tear" style="animation-delay:.8s" d="M86 66 q-7 11 0 16 q7 -5 0 -16 Z"/></g></svg>');
 function closeResetOverlays(){document.querySelectorAll('.rov').forEach(e=>e.remove())}
 function resetStep(i){const st=RESET_STEPS[i],ov=document.createElement('div');ov.className='modal rov';ov.style.zIndex=90+i;
@@ -1520,11 +1564,11 @@ function resetStep(i){const st=RESET_STEPS[i],ov=document.createElement('div');o
 function doReset(){try{localStorage.removeItem(STORE_KEY)}catch(e){}closeResetOverlays();location.reload()}
 function renderMixCard(changed=[]){const S=DATA.settings,N=S.mixN,H=Math.min(S.mixHard,7,N),first=N-H+1;
   const pills=(key,vals,cur,cls='')=>`<div class="npills ${cls}" style="--cols:${vals.length}">${vals.map(v=>`<button data-${key}="${v}" class="${v===cur?'on':''} ${v===0?'none':''}">${v===0?'בלי':v}</button>`).join('')}</div>`;
-  $('mixCard').innerHTML=`<h3>🏆 האתגר המסכם</h3>
-   <div class="setsub">🏁 כמה שאלות במבחן?</div>${pills('n',[14,15,16,17,18,19,20],N)}
-   <div class="setsub">💪 כמה מהן שאלות אתגר? <span style="font-weight:500;color:var(--ink2);font-size:13px">(הן תמיד בסוף)</span></div>${pills('h',[0,1,2,3,4,5,6,7],H,'hard')}
-   <div class="preview"><div class="pstrip">${Array.from({length:N},(_,k)=>k+1).map(q=>`<i class="${q>=first?'h':''} ${changed.includes(q)?'pop':''}"></i>`).join('')}<b>🏁</b></div>
-    <div class="pcap">${N-H} שאלות רגילות${H?` ואז <span class="hh">${H===1?`שאלה ${N} – שאלת אתגר 💪`:`שאלות ${first} עד ${N} – שאלות אתגר 💪`}</span>`:' · בלי שאלות אתגר'}</div></div>`;
+  $('mixCard').innerHTML=`<h3>האתגר המסכם</h3>
+   <div class="setsub">כמה שאלות במבחן?</div>${pills('n',[14,15,16,17,18,19,20],N)}
+   <div class="setsub">כמה מהן שאלות אתגר? <span style="font-weight:500;color:var(--ink2);font-size:13px">(הן תמיד בסוף)</span></div>${pills('h',[0,1,2,3,4,5,6,7],H,'hard')}
+   <div class="preview"><div class="pstrip">${Array.from({length:N},(_,k)=>k+1).map(q=>`<i class="${q>=first?'h':''} ${changed.includes(q)?'pop':''}"></i>`).join('')}</div>
+    <div class="pcap">${N-H} שאלות רגילות${H?` ואז <span class="hh">${H===1?`שאלה ${N} – שאלת אתגר`:`שאלות ${first} עד ${N} – שאלות אתגר`}</span>`:', בלי שאלות אתגר'}</div></div>`;
   $('mixCard').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,old=N;S.mixN=n;save();SFX.click();
     renderMixCard(n>old?Array.from({length:n-old},(_,k)=>old+k+1):[])});
   $('mixCard').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=+b.dataset.h;S.mixHard=h;save();SFX.click();
@@ -1535,17 +1579,17 @@ const progDots=cat=>`<div class="sprog">${ITEMS.filter(i=>i.cat===cat).map(i=>`<
 function renderStore(msg){
   const cards=CATS.map(c=>{
     const next=ITEMS.find(i=>i.cat===c.id&&!DATA.owned.includes(i.id));
-    if(!next)return `<div class="scard"><div class="shead">${c.icon} ${c.name}</div><div class="sdone"><b>🏆</b>קניתם את כל ה${c.name}!</div>${progDots(c.id)}</div>`;
+    if(!next)return `<div class="scard"><div class="shead">${c.name}</div><div class="sdone"><b>${STAR}</b>קניתם את כל ה${c.name}!</div>${progDots(c.id)}</div>`;
     const can=DATA.coins>=next.price;
-    return `<div class="scard"><div class="shead">${c.icon} ${c.name}</div>
+    return `<div class="scard"><div class="shead">${c.name}</div>
       <div class="sowl">${owlSVG(Object.assign({},DATA.outfit,{[c.id]:next.id}))}</div>
       <div class="sname">${next.name}</div>${progDots(c.id)}
-      <button class="btn ${can?'green':''}" data-buy="${next.id}" ${can?'':'disabled'}>${can?`קנייה · ${COIN} ${next.price}`:`${COIN} ${next.price} · חסרים עוד ${next.price-DATA.coins}`}</button></div>`}).join('');
-  $('store').innerHTML=`<div class="topbar"><button class="xbtn" id="shBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">🛍️ החנות של ינשופי</h2><span class="chip">${COIN} ${DATA.coins}</span></div>
+      <button class="btn ${can?'green':''}" data-buy="${next.id}" ${can?'':'disabled'}>${can?`קנייה ב-${next.price} ${COIN}`:`${next.price} ${COIN}<small>חסרים עוד ${next.price-DATA.coins}</small>`}</button></div>`}).join('');
+  $('store').innerHTML=`<div class="topbar"><button class="xbtn" id="shBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">החנות של ינשופי</h2><span class="chip">${COIN} ${DATA.coins}</span></div>
    <div class="stop"><div class="owl-wrap" id="shOwl">${owlSVG()}</div></div>
    <div class="bubble-home">${msg||'אספו מטבעות '+COIN+' בתשובות נכונות וקנו לי בגדים חדשים! אחרי כל קנייה יופיע פריט חדש בחנות.'}</div>
    <div class="shopgrid">${cards}</div>
-   <div class="row"><button class="btn ward" id="shWard">👗 לארון הבגדים</button></div>`;
+   <div class="row"><button class="btn ward" id="shWard">לארון הבגדים</button></div>`;
   $('shBack').onclick=()=>{SFX.click();renderHome();show('home')};
   $('shWard').onclick=()=>{SFX.click();renderWardrobe();show('wardrobe')};
   $('shOwl').onclick=()=>{owlMood($('shOwl'),'happy');SFX.good()};
@@ -1554,23 +1598,23 @@ function renderStore(msg){
 function buyItem(id){
   const it=ITEM[id];if(!it||DATA.owned.includes(id)||DATA.coins<it.price)return;
   DATA.coins-=it.price;DATA.owned.push(id);DATA.outfit[it.cat]=id;save();
-  renderStore(it.cat==='color'?`יש! ינשופי בצבע <b>${it.name}</b> עכשיו 🎨 אפשר להחליף צבע בארון 👗`
-    :`יש! קניתם <b>${it.name}</b> 🎉 ינשופי כבר לובש את זה. אפשר להחליף בגדים בארון 👗`);
+  renderStore(it.cat==='color'?`יש! ינשופי בצבע <b>${it.name}</b> עכשיו אפשר להחליף צבע בארון`
+    :`יש! קניתם <b>${it.name}</b>ינשופי כבר לובש את זה. אפשר להחליף בגדים בארון`);
   SFX.win();confetti(90,.5,.3);setTimeout(()=>owlMood($('shOwl'),'happy'),50);
   scrollTo({top:0,behavior:'smooth'});
 }
 function renderWardrobe(){
   const secs=CATS.map(c=>{const cur=DATA.outfit[c.id];
-    return `<div class="wsec"><div class="wtitle">${c.icon} ${c.name}</div><div class="wrow">
-      <button class="wtile ${!cur?'on':''}" data-cat="${c.id}" data-id="">${c.id==='color'?owlSVG({})+'<small>סגול (רגיל)</small>':'🚫<small>בלי</small>'}</button>
+    return `<div class="wsec"><div class="wtitle">${c.name}</div><div class="wrow">
+      <button class="wtile ${!cur?'on':''}" data-cat="${c.id}" data-id="">${c.id==='color'?owlSVG({})+'<small>סגול (רגיל)</small>':IC.none+'<small>בלי</small>'}</button>
       ${ITEMS.filter(i=>i.cat===c.id).map(i=>DATA.owned.includes(i.id)
         ?`<button class="wtile ${cur===i.id?'on':''}" data-cat="${c.id}" data-id="${i.id}">${itemSVG(i)}<small>${i.name}</small></button>`
-        :`<div class="wtile lock" title="אפשר לקנות בחנות">🔒</div>`).join('')}</div></div>`}).join('');
-  $('wardrobe').innerHTML=`<div class="topbar"><button class="xbtn" id="wBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">👗 ארון הבגדים</h2></div>
+        :`<div class="wtile lock" title="אפשר לקנות בחנות">${IC.lock}</div>`).join('')}</div></div>`}).join('');
+  $('wardrobe').innerHTML=`<div class="topbar"><button class="xbtn" id="wBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">ארון הבגדים</h2></div>
    <div class="stop sticky"><div class="owl-wrap" id="wOwl">${owlSVG()}</div></div>
-   ${DATA.owned.length?'':'<div class="bubble-home" style="margin-top:12px">הארון עדיין ריק… קנו לי משהו בחנות! 🛍️</div>'}
+   ${DATA.owned.length?'':'<div class="bubble-home" style="margin-top:12px">הארון עדיין ריק… קנו לי משהו בחנות!</div>'}
    ${secs}
-   <div class="row"><button class="btn store" id="wStore">🛍️ לחנות</button><button class="btn" id="wNone">🧺 להוריד הכל</button></div>`;
+   <div class="row"><button class="btn store" id="wStore">לחנות</button><button class="btn" id="wNone">להוריד הכל</button></div>`;
   $('wBack').onclick=()=>{SFX.click();renderHome();show('home')};
   $('wStore').onclick=()=>{SFX.click();renderStore();show('store')};
   $('wNone').onclick=()=>{DATA.outfit=DATA.outfit.color?{color:DATA.outfit.color}:{};save();SFX.click();renderWardrobe()};
@@ -1587,7 +1631,7 @@ $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 const bgmList=[1,2,3,4,5,6,7].map(n=>'music/song'+n+'.mp3');for(let i=bgmList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bgmList[i],bgmList[j]]=[bgmList[j],bgmList[i]]}let bgmI=0;const bgm=new Audio(bgmList[0]);bgm.volume=.35;bgm.onended=()=>{bgmI=(bgmI+1)%bgmList.length;bgm.src=bgmList[bgmI];bgm.play().catch(()=>{})};
 function skipSong(d){bgmI=(bgmI+d+bgmList.length)%bgmList.length;bgm.src=bgmList[bgmI];bgm.play().catch(()=>{})}
 function applyMusic(){if(DATA.music)bgm.play().catch(()=>{});else bgm.pause()}
-function syncAudioBtns(){$('soundBtn').textContent=DATA.sound?'🔊':'🔇';$('soundBtn').classList.toggle('off',!DATA.sound);$('musicBtn').classList.toggle('off',!DATA.music);document.querySelector('.musicgrp').classList.toggle('muted',!DATA.music)}
+function syncAudioBtns(){$('musicBtn').innerHTML=IC.music;$('soundBtn').innerHTML=DATA.sound?IC.sound:IC.mute;$('soundBtn').classList.toggle('off',!DATA.sound);$('musicBtn').classList.toggle('off',!DATA.music);document.querySelector('.musicgrp').classList.toggle('muted',!DATA.music)}
 $('soundBtn').onclick=()=>{DATA.sound=!DATA.sound;save();syncAudioBtns();SFX.click()};
 $('musicBtn').onclick=()=>{DATA.music=!DATA.music;save();applyMusic();syncAudioBtns();SFX.click()};
 DATA.music=false;save();
