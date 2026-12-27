@@ -355,7 +355,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 </style>
 </head>
 <body>
-<div id="splash" hidden><video id="splashVid" poster="video/robot-poster.jpg" playsinline preload="none"></video><button id="splashSkip" class="splash-skip">סגור ✕</button></div>
+<div id="splash" hidden><video id="splashVid" poster="video/robot-battle-poster.jpg" playsinline preload="none"></video><button id="splashSkip" class="splash-skip">סגור ✕</button></div>
 <canvas id="confetti"></canvas>
 <main class="app">
   <section id="home" class="screen active"></section>
@@ -1542,7 +1542,7 @@ function renderStickers(){
   $('stBack').onclick=()=>{renderHome();show('home')};
 }
 let instEvt=null;
-const APP_VERSION='v28'; /* keep in sync with VERSION in sw.js */
+const APP_VERSION='v29'; /* keep in sync with VERSION in sw.js */
 function renderSettings(){const S=DATA.settings;
   $('settings').innerHTML=`<div class="topbar"><button class="xbtn" id="setBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">הגדרות</h2></div>
    <div class="setcard"><h3>רמת השאלות בנושאים</h3><p>בכל סיבוב של נושא יש 10 שאלות.</p>
@@ -1650,7 +1650,7 @@ syncAudioBtns();
 /* easter egg video: loaded only when needed; music pauses while it plays, and it is silent when sound is off */
 function playSplash(){const sp=$('splash'),v=$('splashVid');if(!sp.hidden)return;
   const wasMusic=DATA.music&&!bgm.paused;if(wasMusic)bgm.pause();
-  v.src='video/robot-intro.mp4';v.muted=!DATA.sound;sp.classList.remove('out');sp.hidden=false;
+  v.src='video/robot-battle.mp4';v.muted=!DATA.sound;sp.classList.remove('out');sp.hidden=false;
   let done=false;const end=()=>{if(done)return;done=true;sp.classList.add('out');
     setTimeout(()=>{sp.hidden=true;v.pause();v.removeAttribute('src');v.load()},550);if(wasMusic)bgm.play().catch(()=>{})};
   v.onended=end;v.onerror=end;$('splashSkip').onclick=end;
