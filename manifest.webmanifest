@@ -1,6 +1,6 @@
 {
-  "name": "פרופסור ינשופי",
-  "short_name": "ינשופי",
+  "name": "פרופסור רובוטי",
+  "short_name": "רובוטי",
   "description": "הכנה למבחן במתמטיקה לכיתה ג׳",
   "lang": "he",
   "dir": "rtl",
@@ -9,11 +9,11 @@
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
-  "background_color": "#ffe9f3",
-  "theme_color": "#7c4dff",
+  "background_color": "#ffffff",
+  "theme_color": "#ffcb2e",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "icons/robot-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/robot-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "favicon-robot.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
