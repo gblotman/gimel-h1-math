@@ -288,6 +288,9 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 .rov .rbtns{display:flex;gap:10px;margin-top:14px}
 .rov .rbtns .btn{flex:1}
 .rov .btn.no{background:var(--green);border-color:var(--green);color:#fff}
+/* notice shown on every open: this app is for the previous test */
+.oldnote{z-index:100;text-align:center}
+.oldnote .btn{display:block;width:100%;margin-top:10px;text-decoration:none}
 .setcard{border-top:2px solid var(--ink);padding:14px 0 22px}
 .setcard h3{margin:0 0 4px;font:800 21px/1.2 var(--display)}
 .setcard p{margin:0 0 10px;color:var(--ink2);font-size:16px;line-height:1.45}
@@ -356,6 +359,13 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inheri
 </head>
 <body>
 <div id="splash" hidden><video id="splashVid" poster="video/robot-battle-poster.jpg" playsinline preload="none"></video><button id="splashSkip" class="splash-skip">סגור ✕</button></div>
+<div class="modal oldnote" id="oldNote" role="dialog" aria-modal="true" aria-labelledby="oldNoteTitle"><div class="mbox">
+  <h3 id="oldNoteTitle">שימו לב!</h3>
+  <p>החומר באפליקציה הזאת הוא <b>למבחן הקודם</b>.</p>
+  <p>למבחן הבא יש <b>אפליקציה חדשה</b>:</p>
+  <a class="btn primary" href="https://gblotman.github.io/gimel-math-t2/">לאפליקציה החדשה</a>
+  <button class="btn" id="oldNoteClose">להישאר כאן, בחומר הישן</button>
+</div></div>
 <canvas id="confetti"></canvas>
 <main class="app">
   <section id="home" class="screen active"></section>
@@ -1542,7 +1552,7 @@ function renderStickers(){
   $('stBack').onclick=()=>{renderHome();show('home')};
 }
 let instEvt=null;
-const APP_VERSION='v29'; /* keep in sync with VERSION in sw.js */
+const APP_VERSION='v30'; /* keep in sync with VERSION in sw.js */
 function renderSettings(){const S=DATA.settings;
   $('settings').innerHTML=`<div class="topbar"><button class="xbtn" id="setBack" aria-label="חזרה לתפריט">✕</button><h2 class="ttl">הגדרות</h2></div>
    <div class="setcard"><h3>רמת השאלות בנושאים</h3><p>בכל סיבוב של נושא יש 10 שאלות.</p>
@@ -1656,6 +1666,7 @@ function playSplash(){const sp=$('splash'),v=$('splashVid');if(!sp.hidden)return
   v.onended=end;v.onerror=end;$('splashSkip').onclick=end;
   const pr=v.play();if(pr&&pr.catch)pr.catch(end);}
 renderHome();
+$('oldNoteClose').onclick=()=>{SFX.click();$('oldNote').remove()};
 /* PWA install button: shown on the home screen only when the browser offers installation */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if($('home').classList.contains('active'))renderHome()});
 window.addEventListener('appinstalled',()=>{instEvt=null;if($('home').classList.contains('active'))renderHome()});
